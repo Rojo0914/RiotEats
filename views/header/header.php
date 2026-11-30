@@ -13,7 +13,6 @@
         Carrito
     </a>
 
-
     <!-- APARTADO DE PERFIL DE USUARIO -->
     <?php if (isset($_SESSION['usuario'])): ?>
         <div class="perfil-menu">

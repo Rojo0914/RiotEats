@@ -1596,3 +1596,850 @@ h3 {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   CARRITO - ESTILO RIOT EATS PREMIUM
+   ========================================================= */
+
+.carrito-page {
+    min-height: 85vh;
+    padding: 130px 20px 100px;
+    background: radial-gradient(circle at top center, #221a1a 0%, #111111 55%, #0a0a0a 100%);
+    color: #ffffff;
+}
+
+.carrito-container {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.carrito-titulo {
+    font-size: 2.35rem;
+    font-weight: 800;
+    margin-bottom: 28px;
+    color: #ffffff;
+    text-transform: none;
+}
+
+.carrito-vacio-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 50px 30px;
+    text-align: center;
+}
+
+.carrito-vacio-box .vacio {
+    font-size: 1.15rem;
+    margin-bottom: 24px;
+    color: #b8b8b8;
+}
+
+/* Lista de tarjetas */
+.carrito-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.carrito-card {
+    background: linear-gradient(145deg, rgba(38, 38, 40, 0.85) 0%, rgba(24, 24, 26, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carrito-card:hover {
+    border-color: rgba(209, 54, 57, 0.45);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(209, 54, 57, 0.08);
+}
+
+/* Parte superior: Info a la izquierda + Foto integrada a la derecha */
+.carrito-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    min-height: 165px;
+    position: relative;
+}
+
+.carrito-card-info {
+    flex: 1;
+    padding: 24px 20px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.carrito-card-info h2 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin: 0 0 20px 0;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-badge {
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: rgba(209, 54, 57, 0.2);
+    border: 1px solid rgba(209, 54, 57, 0.5);
+    color: #ff6b6e;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.carrito-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Pastilla roja del precio */
+.btn-riot-red {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e03a3e 0%, #b82528 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.98rem;
+    padding: 11px 26px;
+    border-radius: 999px;
+    min-width: 155px;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 15px rgba(209, 54, 57, 0.35);
+}
+
+/* Botón contorno elegante (Quitar / Pagar) */
+.btn-riot-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    color: #e0e0e0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 11px 24px;
+    border-radius: 999px;
+    min-width: 165px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.22s ease;
+}
+
+.btn-riot-outline:hover {
+    background: rgba(209, 54, 57, 0.16);
+    border-color: #d13639;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Imagen derecha fundida con degradado lateral e inferior */
+.carrito-card-img {
+    width: 310px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.carrito-card-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: 
+        linear-gradient(90deg, rgba(28, 28, 30, 1) 0%, rgba(28, 28, 30, 0.35) 35%, rgba(28, 28, 30, 0) 100%),
+        linear-gradient(0deg, rgba(24, 24, 26, 0.95) 0%, rgba(24, 24, 26, 0) 45%);
+    pointer-events: none;
+}
+
+.carrito-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.carrito-card:hover .carrito-card-img img {
+    transform: scale(1.05);
+}
+
+/* Desplegable <details> */
+.carrito-detalles {
+    padding: 4px 28px 20px 28px;
+    position: relative;
+    z-index: 2;
+}
+
+.carrito-detalles-toggle {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #b5b5b5;
+    user-select: none;
+    padding: 6px 12px;
+    margin-left: -12px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.carrito-detalles-toggle:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.carrito-detalles-toggle::-webkit-details-marker {
+    display: none;
+}
+
+/* Flecha limpia con rotación suave */
+.carrito-detalles .flecha-abierta {
+    display: none;
+}
+.carrito-detalles .flecha-cerrada {
+    display: inline-block;
+    color: #d13639;
+    font-size: 1.05rem;
+    transition: transform 0.25s ease;
+}
+.carrito-detalles[open] .flecha-cerrada {
+    display: inline-block;
+    transform: rotate(90deg);
+}
+
+/* Interior desplegado */
+.carrito-detalles-body {
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    animation: fadeSlideDown 0.25s ease;
+}
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ingredientes base como etiquetas limpias */
+.lista-base {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lista-base li {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #dcdcdc;
+}
+
+.bloque-extras {
+    background: rgba(0, 0, 0, 0.28);
+    border-left: 3px solid #d13639;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+}
+
+.bloque-extras h3 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 0 0 10px 0;
+    color: #ff6b6e;
+}
+
+/* Filas tipo ticket con puntos suspensivos */
+.ticket-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #e8e8e8;
+}
+
+.ticket-row:last-child {
+    margin-bottom: 0;
+}
+
+.ticket-label {
+    white-space: nowrap;
+}
+
+.ticket-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.28);
+    transform: translateY(-3px);
+}
+
+.ticket-price {
+    white-space: nowrap;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Caja resumen inferior: Total a pagar */
+.carrito-resumen {
+    margin-top: 44px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 32px 34px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+.carrito-resumen h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+    margin: 0 0 22px 0;
+    color: #ffffff;
+}
+
+.resumen-lineas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resumen-item {
+    font-size: 0.96rem;
+}
+
+.resumen-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    margin: 22px 0 18px;
+}
+
+.resumen-total-final {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 28px;
+}
+
+.resumen-total-final::before {
+    content: "TOTAL";
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #9e9e9e;
+}
+
+.resumen-pagar-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-pagar {
+    min-width: 240px;
+    padding: 14px 38px;
+    background: linear-gradient(135deg, #e03a3e 0%, #b82528 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(209, 54, 57, 0.4);
+}
+
+.btn-pagar:hover {
+    background: linear-gradient(135deg, #f04448 0%, #c92a2d 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(209, 54, 57, 0.55);
+}
+
+/* Responsive móvil */
+@media (max-width: 680px) {
+    .carrito-card-top {
+        flex-direction: column-reverse;
+    }
+    .carrito-card-img {
+        width: 100%;
+        height: 180px;
+    }
+    .carrito-card-img::after {
+        background: linear-gradient(0deg, rgba(28, 28, 30, 1) 0%, rgba(28, 28, 30, 0) 65%);
+    }
+    .carrito-card-info {
+        padding: 18px 20px 10px;
+    }
+    .carrito-detalles {
+        padding: 4px 20px 18px;
+    }
+    .carrito-resumen {
+        padding: 24px 20px;
+    }
+    .ticket-label {
+        white-space: normal;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   CARRITO - ESTILO RIOT EATS (COMPLETO, ANCHO Y PROPORCIONADO)
+   ========================================================= */
+
+.carrito-page {
+    min-height: 85vh;
+    color: #ffffff;
+    background: var(--bg2) url("img/svg/Sombra.svg") center / cover no-repeat !important;
+}
+
+.carrito-container {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.carrito-titulo {
+    font-size: 2.35rem;
+    font-weight: 800;
+    margin: 0 0 28px 0;
+    text-align: left !important;
+    color: #ffffff;
+    text-transform: none;
+}
+
+.carrito-vacio-box {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 45px 30px;
+    text-align: center;
+}
+
+.carrito-vacio-box .vacio {
+    font-size: 1.1rem;
+    margin-bottom: 22px;
+    color: #cccccc;
+}
+
+/* Lista de tarjetas */
+.carrito-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Tarjeta: Fila 1 (info + imagen a la derecha) | Fila 2 (desplegable debajo) */
+.carrito-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 295px;
+    grid-template-rows: auto auto;
+    background: rgba(255, 255, 255, 0.085);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.carrito-card-top {
+    display: contents;
+}
+
+/* Fila 1 Izquierda: Nombre arriba + botones en fila debajo + espacio inferior */
+.carrito-card-info {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    padding: 20px 18px 46px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 16px;
+}
+
+.carrito-card-info h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    width: 100%;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.qty-badge {
+    font-size: 0.92rem;
+    color: #d13639;
+}
+
+/* Botones proporcionados y del mismo tamaño exacto */
+.carrito-card-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.carrito-card-actions form {
+    margin: 0;
+    display: flex;
+}
+
+.carrito-precio-btn,
+.carrito-quitar-btn {
+    width: 185px !important;
+    min-width: 185px !important;
+    max-width: 185px !important;
+    height: 44px !important;
+    padding: 0 18px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.carrito-precio-btn {
+    background-color: #d13639;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: default;
+}
+
+.carrito-quitar-btn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.carrito-quitar-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+}
+
+/* Fila 1 Derecha: Imagen cubre exactamente la altura de la cabecera */
+.carrito-card-img {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 168px;
+    overflow: hidden;
+}
+
+.carrito-card-img::after {
+    display: none;
+}
+
+.carrito-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Fila 2: Desplegable <details> ajustado exactamente al ancho de la tarjeta */
+.carrito-detalles {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: -36px;
+    padding: 0 24px 18px 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.carrito-detalles-toggle {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: none;
+    color: #ffffff;
+    user-select: none;
+    padding: 4px 0;
+    background: transparent !important;
+}
+
+.carrito-detalles-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.carrito-detalles .flecha-cerrada,
+.carrito-detalles .flecha-abierta {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.carrito-detalles .flecha-abierta {
+    display: none;
+}
+.carrito-detalles[open] .flecha-cerrada {
+    display: none;
+}
+.carrito-detalles[open] .flecha-abierta {
+    display: inline;
+}
+
+/* Interior desplegado: limpio, sin bordes ni cajas */
+.carrito-detalles-body {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding-top: 0 !important;
+    border-top: none !important;
+}
+
+.lista-base {
+    list-style: none;
+    padding: 0 !important;
+    margin: 0 0 18px 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lista-base li {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e6e6e6;
+}
+
+.bloque-extras {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.bloque-extras h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    text-align: left !important;
+    text-transform: none;
+    color: #ffffff;
+}
+
+/* Filas tipo ticket con puntos suspensivos sin desbordar */
+.ticket-row {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #f0f0f0;
+}
+
+.ticket-label {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ticket-dots {
+    flex: 1 1 auto;
+    min-width: 12px;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.55);
+    transform: translateY(-3px);
+}
+
+.ticket-price {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Bloque inferior: Total a pagar */
+.carrito-resumen {
+    margin-top: 48px;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.carrito-resumen h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 22px;
+    text-align: left !important;
+    color: #ffffff;
+}
+
+.resumen-lineas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resumen-item {
+    font-size: 1rem;
+}
+
+.resumen-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.7);
+    margin: 22px 0 18px;
+}
+
+.resumen-total-final {
+    text-align: right;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 32px;
+}
+
+.resumen-pagar-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.carrito-pagar-btn {
+    min-width: 210px;
+    justify-content: center;
+}
+
+/* Responsive móvil */
+@media (max-width: 720px) {
+    .carrito-card {
+        display: flex;
+        flex-direction: column;
+    }
+    .carrito-card-top {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+    .carrito-card-img {
+        width: 100%;
+        height: 185px;
+    }
+    .carrito-card-info {
+        padding: 18px 20px 10px;
+    }
+    .carrito-card-actions {
+        flex-wrap: wrap;
+    }
+    .carrito-detalles {
+        margin-top: 0;
+        padding: 4px 20px 18px;
+    }
+    .ticket-label {
+        white-space: normal;
+    }
+}       

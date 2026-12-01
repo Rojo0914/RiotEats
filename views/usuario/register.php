@@ -39,14 +39,9 @@
                 </div>
 
                 <div class="auth-group">
-                    <label for="fecha_nacimiento">Fecha de nacimiento</label>
-                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+                    <label for="fecha_nacimiento">Fecha de nacimiento *</label>
+                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" max="<?= date('Y-m-d') ?>" required>
                 </div>
-            </div>
-
-            <div class="auth-group">
-                <label for="direccion">Dirección de entrega</label>
-                <input type="text" id="direccion" name="direccion" placeholder="Calle, número, ciudad">
             </div>
 
             <button type="submit" class="auth-btn">Registrarse</button>

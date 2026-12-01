@@ -1072,6 +1072,17 @@ h3 {
     color: #ffffff;
 }
 
+.auth-success {
+    background-color: rgba(46, 204, 113, 0.16);
+    border: 1px solid #2ecc71;
+    color: #82f5b1;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
 .auth-card {
     width: 100%;
     max-width: 440px;
@@ -2443,3 +2454,229 @@ h3 {
         white-space: normal;
     }
 }       
+
+
+
+
+
+
+
+/* Evitar que el header o el nav recorten el desplegable */
+header,
+.header,
+nav,
+.nav {
+    overflow: visible !important;
+}
+
+.perfil-menu::before,
+.perfil-btn::before,
+.perfil-btn::after {
+    display: none !important;
+    content: none !important;
+}
+
+.perfil-menu {
+    position: relative !important;
+    display: inline-block !important;
+    overflow: visible !important;
+}
+
+.perfil-dropdown {
+    display: none;
+    position: absolute !important;
+    right: 0 !important;
+    top: calc(100% + 6px) !important;
+    min-width: 195px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background-color: #1c1c1c !important;
+    border: 1px solid #3a3a3a !important;
+    border-radius: 10px !important;
+    padding: 8px 0 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85) !important;
+    z-index: 99999 !important;
+}
+
+/* Puente invisible para que no se cierre al bajar el ratón del botón al menú */
+.perfil-menu::after {
+    display: none !important;
+}
+
+.perfil-dropdown::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -10px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 10px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.perfil-menu:hover .perfil-dropdown,
+.perfil-menu:focus-within .perfil-dropdown {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.perfil-dropdown a {
+    display: block !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+    padding: 10px 18px !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+.perfil-dropdown a:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.perfil-dropdown a.logout-link {
+    color: #ff6b6e !important;
+    border-top: 1px solid #333333 !important;
+    margin-top: 4px !important;
+    padding-top: 10px !important;
+}
+
+
+
+
+
+
+
+/* ================= MIS PEDIDOS ================= */
+.pedidos-section {
+    min-height: 75vh;
+    background-color: #111111;
+    padding: 130px 20px 80px 20px;
+    color: #ffffff;
+}
+
+.pedidos-container {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.pedidos-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.pedidos-header h2 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.pedidos-subtitle {
+    color: #b5b5b5;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.pedidos-vacio {
+    background-color: #1c1c1c;
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+    color: #cccccc;
+}
+
+.pedidos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pedido-card {
+    background-color: #1c1c1c;
+    border: 1px solid #2e2e2e;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.pedido-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #2e2e2e;
+    margin-bottom: 14px;
+}
+
+.pedido-id {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-right: 12px;
+}
+
+.pedido-fecha {
+    color: #a5a5a5;
+    font-size: 0.9rem;
+}
+
+.pedido-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pedido-estado {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.estado-confirmado,
+.estado-entregado {
+    background-color: rgba(46, 204, 113, 0.18);
+    color: #7ef2ad;
+    border: 1px solid #2ecc71;
+}
+
+.estado-cancelado {
+    background-color: rgba(207, 53, 56, 0.18);
+    color: #ff8a8c;
+    border: 1px solid #cf3538;
+}
+
+.pedido-total {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #cf3538;
+}
+
+.pedido-productos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pedido-linea-main {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.96rem;
+    color: #ececec;
+}
+
+.pedido-linea-extras {
+    margin: 4px 0 0 18px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    color: #a8a8a8;
+}

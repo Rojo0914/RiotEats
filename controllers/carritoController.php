@@ -1,7 +1,8 @@
 <?php
 
-include_once(__DIR__ . "/../models/Carrito.php");
-include_once(__DIR__ . "/../models/ProductoDAO.php");
+include_once(__DIR__ . "/../models/carrito.php");
+include_once(__DIR__ . "/../models/productoDAO.php");
+include_once(__DIR__ . "/../models/pedidoDAO.php");
 
 class carritoController {
 
@@ -19,8 +20,8 @@ class carritoController {
         $lineas = Carrito::lineas();
         $total = Carrito::total($lineas);
         $titulo = "Carrito";
-        $view = __DIR__ . "/../views/carrito/index.php";
-        include_once __DIR__ . "/../views/main.php";
+        $view = "views/carrito/index.php";
+        include_once "views/main.php";
     }
 
     public function agregar() {
@@ -78,6 +79,35 @@ class carritoController {
         }
         header("Location: " . url . "index.php?controller=carrito&action=index");
         exit;
+    }
+
+    public function pagar() {
+        if (!isset($_SESSION['usuario'])) {
+            header("Location: " . url . "index.php?controller=usuario&action=login");
+            exit;
+        }
+
+        $lineas = Carrito::lineas();
+        if (empty($lineas)) {
+            header("Location: " . url . "index.php?controller=carrito&action=index");
+            exit;
+        }
+
+        $total = Carrito::total($lineas);
+        $usuarioId = (int) $_SESSION['usuario']['id'];
+
+        $pedidoId = PedidoDAO::crearPedido($usuarioId, $lineas, $total, 'tarjeta');
+
+        if ($pedidoId !== null) {
+            Carrito::vaciar();
+            $_SESSION['exito_pedido'] = "¡Pedido #" . $pedidoId . " confirmado y pagado correctamente!";
+            header("Location: " . url . "index.php?controller=pedido&action=misPedidos");
+            exit;
+        } else {
+            $_SESSION['aviso'] = "Hubo un error al procesar tu pedido. Inténtalo de nuevo.";
+            header("Location: " . url . "index.php?controller=carrito&action=index");
+            exit;
+        }
     }
 
     private function post($campo) {

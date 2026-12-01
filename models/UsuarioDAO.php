@@ -44,5 +44,51 @@ class UsuarioDAO {
 
         return $insertId;
     }
+
+    // Buscar usuario por ID (para cargar datos frescos en el perfil)
+    public static function getById($id) {
+        $con = DataBase::connect();
+        $stmt = $con->prepare("SELECT * FROM usuarios WHERE id = ? LIMIT 1");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $usuario = $stmt->get_result()->fetch_object('Usuario');
+
+        $stmt->close();
+        $con->close();
+
+        return $usuario ?: null;
+    }
+
+    // Actualizar todos los datos del usuario (contraseña opcional)
+    public static function actualizar($id, $nombre, $email, $telefono, $direccion, $fechaNacimiento, $nuevaPassword = null) {
+        $con = DataBase::connect();
+
+        $telefono = !empty($telefono) ? $telefono : null;
+        $direccion = !empty($direccion) ? $direccion : null;
+        $fechaNacimiento = !empty($fechaNacimiento) ? $fechaNacimiento : null;
+
+        if (!empty($nuevaPassword)) {
+            $hash = password_hash($nuevaPassword, PASSWORD_BCRYPT);
+            $stmt = $con->prepare(
+                "UPDATE usuarios 
+                 SET nombre = ?, email = ?, password = ?, telefono = ?, direccion = ?, fecha_nacimiento = ? 
+                 WHERE id = ?"
+            );
+            $stmt->bind_param("ssssssi", $nombre, $email, $hash, $telefono, $direccion, $fechaNacimiento, $id);
+        } else {
+            $stmt = $con->prepare(
+                "UPDATE usuarios 
+                 SET nombre = ?, email = ?, telefono = ?, direccion = ?, fecha_nacimiento = ? 
+                 WHERE id = ?"
+            );
+            $stmt->bind_param("sssssi", $nombre, $email, $telefono, $direccion, $fechaNacimiento, $id);
+        }
+
+        $ok = $stmt->execute();
+        $stmt->close();
+        $con->close();
+
+        return $ok;
+    }
 }
 ?>

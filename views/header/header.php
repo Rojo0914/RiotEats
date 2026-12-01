@@ -25,6 +25,12 @@
                 <?php if ($_SESSION['usuario']['rol'] == 'admin'): ?>
                     <a href="<?= url ?>?controller=admin&action=index">Panel Admin</a>
                 <?php endif; ?>
+                <a href="<?= url ?>?controller=usuario&action=perfil">Mi Perfil</a>
+                <a href="<?= url ?>?controller=pedido&action=misPedidos">Mis Pedidos</a>
+
+                <?php if ($_SESSION['usuario']['rol'] == 'admin'): ?>
+                    <a href="<?= url ?>?controller=admin&action=index">Panel Admin</a>
+                <?php endif; ?>
                 
                 <a href="<?= url ?>?controller=usuario&action=logout" class="logout-link">Cerrar sesión</a>
             </div>

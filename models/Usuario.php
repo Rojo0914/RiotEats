@@ -23,5 +23,14 @@ class Usuario {
     public function esAdmin() {
         return $this->rol === 'admin';
     }
+
+    public function esMayorDeEdad(): bool {
+        if (empty($this->fecha_nacimiento)) {
+            return false;
+        }
+        $nacimiento = new DateTime($this->fecha_nacimiento);
+        $hoy = new DateTime('today');
+        return $nacimiento->diff($hoy)->y >= 18;
+    }
 }
 ?>

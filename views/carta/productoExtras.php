@@ -58,4 +58,4 @@
     <?php endif; ?>
 </form>
 
-<script src="<?= url ?>views/carta/productoExtras.js"></script>
+<script src="<?= url ?>assets/js/productoExtras.js?v=1.0"></script>

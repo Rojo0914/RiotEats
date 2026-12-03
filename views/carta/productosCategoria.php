@@ -1,12 +1,12 @@
 <section class="hero">
     <img class="bg" 
-         src="<?= url . htmlspecialchars($categoria->imagen) ?>" 
-         alt="<?= htmlspecialchars($categoria->nombre) ?>">
-    <h1><?= htmlspecialchars($categoria->nombre) ?></h1>
+         src="<?= url . htmlspecialchars($categoria->getImagen()) ?>" 
+         alt="<?= htmlspecialchars($categoria->getNombre()) ?>">
+    <h1><?= htmlspecialchars($categoria->getNombre()) ?></h1>
 </section>
 
 <section class="sect b pat">
-    <h2><?= htmlspecialchars($categoria->nombre) ?></h2>
+    <h2><?= htmlspecialchars($categoria->getNombre()) ?></h2>
 
     <div class="tiles burgers">
         <?php foreach ($productos as $producto): ?>

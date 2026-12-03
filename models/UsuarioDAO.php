@@ -1,6 +1,6 @@
 <?php
 include_once(__DIR__ . "/../config/dataBase.php");
-include_once(__DIR__ . "/Usuario.php");
+include_once(__DIR__ . "/usuario.php");
 
 class UsuarioDAO {
 

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const MAX_EXTRAS = 2;
+    const MAX_EXTRAS = 3;
     const precioTotalEl = document.getElementById("precio-total");
     if (!precioTotalEl) return;
 
@@ -39,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
             input.value = nuevaCantidad;
             display.textContent = nuevaCantidad;
 
-            // Deshabilita visualmente los botones al llegar a los límites (0 o 3)
             const controles = boton.closest(".extra-controls");
             controles.querySelector(".minus").disabled = (nuevaCantidad === 0);
             controles.querySelector(".plus").disabled = (nuevaCantidad === MAX_EXTRAS);

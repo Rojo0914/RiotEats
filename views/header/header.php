@@ -4,7 +4,7 @@
     </a>
     
     <a href="<?= url ?>?controller=categoria&action=index">Carta</a>
-    <a href="<?= url ?>?controller=promociones&action=index">Promociones</a>
+    <a href="<?= url ?>index.php?controller=home&action=index#promociones">Promociones</a>
     <a href="<?= url ?>index.php?controller=contacto&action=index">Contáctanos</a>
     <img src="<?= url ?>img/svg/World.svg" alt="Idioma">
     
@@ -22,9 +22,6 @@
             </button>
 
             <div class="perfil-dropdown">
-                <?php if ($_SESSION['usuario']['rol'] == 'admin'): ?>
-                    <a href="<?= url ?>?controller=admin&action=index">Panel Admin</a>
-                <?php endif; ?>
                 <a href="<?= url ?>?controller=usuario&action=perfil">Mi Perfil</a>
                 <a href="<?= url ?>?controller=pedido&action=misPedidos">Mis Pedidos</a>
 

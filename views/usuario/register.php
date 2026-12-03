@@ -44,6 +44,11 @@
                 </div>
             </div>
 
+            <div class="auth-group">
+                <label for="direccion">Dirección de entrega</label>
+                <input type="text" id="direccion" name="direccion" placeholder="Calle, número, código postal, ciudad">
+            </div>
+
             <button type="submit" class="auth-btn">Registrarse</button>
         </form>
 

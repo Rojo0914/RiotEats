@@ -1,5 +1,5 @@
 <?php
-include_once(__DIR__ . "/ProductoDAO.php");
+include_once(__DIR__ . "/productoDAO.php");
 
 class Carrito
 {

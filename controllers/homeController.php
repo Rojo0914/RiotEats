@@ -1,6 +1,6 @@
 <?php
 
-include_once(__DIR__ . "/../models/ProductoDAO.php");
+include_once(__DIR__ . "/../models/productoDAO.php");
 
 class HomeController {
     public function index() {
@@ -11,5 +11,4 @@ class HomeController {
         include_once 'views/main.php';
     }
 }
-
 ?>

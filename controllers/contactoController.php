@@ -43,9 +43,7 @@ class ContactoController {
             }
         }
 
-        $view = "views/contacto/index.php";
+        $view = "views/contacto/contacto.php";
         include_once("views/main.php");
-
-        return $view;
     }
 }

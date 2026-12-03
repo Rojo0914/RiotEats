@@ -1,10 +1,10 @@
 <?php
 include_once(__DIR__ . "/../config/dataBase.php");
-include_once(__DIR__ . "/Hamburguesa.php");
-include_once(__DIR__ . "/Complemento.php");
-include_once(__DIR__ . "/Postre.php");
-include_once(__DIR__ . "/Bebida.php");
-include_once(__DIR__ . "/Pack.php");
+include_once(__DIR__ . "/hamburguesa.php");
+include_once(__DIR__ . "/complemento.php");
+include_once(__DIR__ . "/postre.php");
+include_once(__DIR__ . "/bebida.php");
+include_once(__DIR__ . "/pack.php");
 
 class ProductoDAO {
     private const CLASES = [
@@ -22,21 +22,6 @@ class ProductoDAO {
         return self::CLASES[$slugCategoria] ?? self::CLASE_POR_DEFECTO;
     }
 
-    // 1. Obtener los datos de la categoría por su ID (para el Hero y su slug)
-    public static function getCategoriaById($id) {
-        $con = DataBase::connect();
-        $stmt = $con->prepare("SELECT * FROM categorias WHERE id = ? AND activa = 1");
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $categoria = $stmt->get_result()->fetch_object();
-
-        $stmt->close();
-        $con->close();
-
-        return $categoria ?: null;
-    }
-
-    // 2. Obtener los productos activos de esa categoría por ID
     public static function getByCategoria($categoriaId) {
         $con = DataBase::connect();
         $stmt = $con->prepare(
@@ -51,13 +36,11 @@ class ProductoDAO {
         $result = $stmt->get_result();
 
         $productos = [];
-        // Primero averiguamos el slug desde la primera fila o buscamos la categoría
         while ($fila = $result->fetch_assoc()) {
             $clase = self::clase($fila['categoria_slug']);
             break;
         }
 
-        // Si hay resultados, rebobinamos el puntero y sacamos los objetos con su clase hija
         if ($result->num_rows > 0) {
             $result->data_seek(0);
             while ($producto = $result->fetch_object($clase)) {
@@ -67,11 +50,9 @@ class ProductoDAO {
 
         $stmt->close();
         $con->close();
-
         return $productos;
     }
 
-    // 3. Obtener un producto individual por su ID
     public static function getById($id) {
         $con = DataBase::connect();
         $stmt = $con->prepare(
@@ -96,56 +77,49 @@ class ProductoDAO {
 
         $stmt->close();
         $con->close();
-
         return $producto ?: null;
     }
 
-   public static function getExtrasActivos($productoId) {
-    $con = DataBase::connect();
-    $stmt = $con->prepare(
-        "SELECT i.* 
-         FROM ingredientes i
-         JOIN producto_ingrediente pi ON pi.ingrediente_id = i.id
-         WHERE pi.producto_id = ? AND i.activo = 1 AND i.precio_extra > 0 
-         ORDER BY i.id ASC"
-    );
-    $stmt->bind_param("i", $productoId);
-    $stmt->execute();
-    $result = $stmt->get_result();
+    public static function getExtrasActivos($productoId) {
+        $con = DataBase::connect();
+        $stmt = $con->prepare(
+            "SELECT i.* 
+             FROM ingredientes i
+             JOIN producto_ingrediente pi ON pi.ingrediente_id = i.id
+             WHERE pi.producto_id = ? AND i.activo = 1 AND i.precio_extra > 0 
+             ORDER BY i.id ASC"
+        );
+        $stmt->bind_param("i", $productoId);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
-    $extras = [];
-    while ($extra = $result->fetch_object()) {
-        $extras[] = $extra;
+        $extras = [];
+        while ($extra = $result->fetch_object()) {
+            $extras[] = $extra;
+        }
+
+        $stmt->close();
+        $con->close();
+        return $extras;
     }
 
-    $stmt->close();
-    $con->close();
-
-    return $extras;
-
-   }
-
     public static function getByCategoriaSlug($slug, $orden = 'ASC', $limite = null) {
-
         $con = DataBase::connect();
-
         $dir = (strtoupper($orden) === "DESC") ? "DESC" : "ASC";
-        
+
         $sql = (
-                "SELECT p.* FROM productos p 
-                JOIN categorias c ON c.id = p.categoria_id 
-                WHERE c.slug = ? AND c.activa = 1 
-                AND p.activo = 1 ORDER BY p.id $dir"
-            );
+            "SELECT p.* FROM productos p 
+             JOIN categorias c ON c.id = p.categoria_id 
+             WHERE c.slug = ? AND c.activa = 1 
+             AND p.activo = 1 ORDER BY p.id $dir"
+        );
 
         if ($limite !== null) {
             $sql .= " LIMIT " . (int) $limite;
         }
 
         $stmt = $con->prepare($sql);
-
         $stmt->bind_param("s", $slug);
-
         $stmt->execute();
         $result = $stmt->get_result();
 
@@ -158,14 +132,84 @@ class ProductoDAO {
 
         $stmt->close();
         $con->close();
-
         return $productos;
+    }
+
+    // CRUD ADMIN: Listar todos los productos con nombre de categoría
+    public static function getAllJson() {
+        $con = DataBase::connect();
+        $stmt = $con->prepare(
+            "SELECT p.*, c.nombre AS categoria_nombre, c.slug AS categoria_slug 
+             FROM productos p
+             JOIN categorias c ON c.id = p.categoria_id
+             WHERE p.activo = 1
+             ORDER BY p.id DESC"
+        );
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        $productos = [];
+        if ($result) {
+            while ($fila = $result->fetch_assoc()) {
+                $productos[] = $fila;
+            }
+        }
+
+        $stmt->close();
+        $con->close();
+        return $productos;
+    }
+
+    // CRUD ADMIN: Crear nuevo producto
+    public static function crear(int $categoriaId, string $nombre, string $descripcion, float $precio, string $imagen = ''): ?int {
+        $con = DataBase::connect();
+        $slug = self::generarSlugUnico($con, $nombre);
+        $sku = 'RE-' . strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $slug), 0, 10)) . '-' . random_int(100, 999);
+        $activo = 1;
+        $imagenVal = $imagen !== '' ? $imagen : 'img/Logo/Logo-blanco.svg';
+
+        $stmt = $con->prepare(
+            "INSERT INTO productos (categoria_id, sku, nombre, slug, descripcion, precio, imagen, activo)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+        );
+        $stmt->bind_param("issssdsi", $categoriaId, $sku, $nombre, $slug, $descripcion, $precio, $imagenVal, $activo);
+        $ok = $stmt->execute();
+        $nuevoId = $ok ? (int) $con->insert_id : null;
+
+        $stmt->close();
+        $con->close();
+        return $nuevoId;
+    }
+
+    // CRUD ADMIN: Actualizar producto existente
+    public static function actualizar(int $id, int $categoriaId, string $nombre, string $descripcion, float $precio, string $imagen): bool {
+        $con = DataBase::connect();
+
+        if ($imagen !== '') {
+            $stmt = $con->prepare(
+                "UPDATE productos 
+                 SET categoria_id = ?, nombre = ?, descripcion = ?, precio = ?, imagen = ?
+                 WHERE id = ?"
+            );
+            $stmt->bind_param("issdsi", $categoriaId, $nombre, $descripcion, $precio, $imagen, $id);
+        } else {
+            $stmt = $con->prepare(
+                "UPDATE productos 
+                 SET categoria_id = ?, nombre = ?, descripcion = ?, precio = ?
+                 WHERE id = ?"
+            );
+            $stmt->bind_param("issdi", $categoriaId, $nombre, $descripcion, $precio, $id);
+        }
+
+        $ok = $stmt->execute();
+        $stmt->close();
+        $con->close();
+        return $ok;
     }
 
     public static function eliminar($id) {
         $con = DataBase::connect();
 
-        // 1. Borramos relaciones en producto_ingrediente (si existen)
         $stmtIng = $con->prepare("DELETE FROM producto_ingrediente WHERE producto_id = ?");
         if ($stmtIng) {
             $stmtIng->bind_param("i", $id);
@@ -173,7 +217,6 @@ class ProductoDAO {
             $stmtIng->close();
         }
 
-        // 2. Intentamos borrar el producto físicamente
         $stmt = $con->prepare("DELETE FROM productos WHERE id = ?");
         $stmt->bind_param("i", $id);
         $ejecutado = $stmt->execute();
@@ -185,8 +228,6 @@ class ProductoDAO {
             return true;
         }
 
-        // 3. Si MySQL impidió el DELETE por clave foránea (ej. está en un pack o pedido),
-        // lo desactivamos (borrado lógico) para que desaparezca de la carta y del panel
         $stmtSoft = $con->prepare("UPDATE productos SET activo = 0 WHERE id = ?");
         $stmtSoft->bind_param("i", $id);
         $stmtSoft->execute();
@@ -196,32 +237,26 @@ class ProductoDAO {
 
         return $filasActualizadas > 0;
     }
-    
-    public static function getAllJson() {
-        
-        $con = DataBase::connect();
-        $stmt = $con->prepare(
-            "SELECT p.*, c.slug AS categoria_slug 
-             FROM productos p
-             JOIN categorias c ON c.id = p.categoria_id
-             WHERE c.activa = 1 AND p.activo = 1
-             ORDER BY p.id"
-        );
-        $stmt->execute();
-        $result = $stmt->get_result();
 
-        $productos = [];
-        if($result) {
-            while ($fila = $result->fetch_assoc()) {
-                $productos[] = $fila;
-            }
+    private static function generarSlugUnico($con, string $nombre): string {
+        $base = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', iconv('UTF-8', 'ASCII//TRANSLIT', $nombre) ?: $nombre), '-'));
+        if ($base === '') {
+            $base = 'producto';
         }
-        
+        $slug = $base;
+        $contador = 2;
 
+        $stmt = $con->prepare("SELECT id FROM productos WHERE slug = ? LIMIT 1");
+        while (true) {
+            $stmt->bind_param("s", $slug);
+            $stmt->execute();
+            if ($stmt->get_result()->num_rows === 0) {
+                break;
+            }
+            $slug = $base . '-' . $contador++;
+        }
         $stmt->close();
-        $con->close();
-
-        return $productos;
+        return $slug;
     }
-   
 }
+?>

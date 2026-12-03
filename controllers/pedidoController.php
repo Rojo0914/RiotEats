@@ -14,7 +14,7 @@ class pedidoController {
         }
 
         $usuarioId = (int) $_SESSION['usuario']['id'];
-        $pedidos = PedidoDAO::getByUsuario($usuarioId);
+        $pedidos = PedidoDAO::getPedidos($usuarioId);
 
         $exito = "";
         if (isset($_SESSION['exito_pedido'])) {

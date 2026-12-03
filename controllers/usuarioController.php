@@ -1,23 +1,20 @@
 <?php
-include_once(__DIR__ . "/../models/UsuarioDAO.php");
+include_once(__DIR__ . "/../models/usuarioDAO.php");
 
 class UsuarioController {
 
     // 1. MOSTRAR EL FORMULARIO DE LOGIN
     public function login() {
-        // Si la sesión no está iniciada, la iniciamos
         if (!isset($_SESSION)) {
             session_start();
         }
 
-        // Si venimos de un fallo anterior, guardamos el error y lo borramos de la sesión
         $error = "";
         if (isset($_SESSION['error'])) {
             $error = $_SESSION['error'];
             unset($_SESSION['error']);
         }
 
-        // Si venimos de registrarnos bien, guardamos el mensaje verde y lo borramos de la sesión
         $exito = "";
         if (isset($_SESSION['exito'])) {
             $exito = $_SESSION['exito'];
@@ -184,7 +181,6 @@ class UsuarioController {
             exit();
         }
 
-        // Comprobar que el email no esté en uso por otro usuario distinto
         $existente = UsuarioDAO::getByEmail($email);
         if ($existente !== null && (int) $existente->getId() !== $id) {
             $_SESSION['error'] = "Ese correo electrónico ya está siendo usado por otra cuenta.";
@@ -209,7 +205,6 @@ class UsuarioController {
         );
 
         if ($ok) {
-            // Actualizar datos en la sesión (incluyendo fecha_nacimiento para el filtro +18)
             $_SESSION['usuario']['nombre'] = $nombre;
             $_SESSION['usuario']['email'] = $email;
             $_SESSION['usuario']['telefono'] = $telefono;

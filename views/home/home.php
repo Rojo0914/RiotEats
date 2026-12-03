@@ -1,13 +1,10 @@
 <!-- 1. HERO SUPERIOR -->
 <section class="home-hero">
-    <!-- <video autoplay muted loop playsinline class="hero-video">
-        <source src="<?= url ?>video/hero-riot-eats.mp4" type="video/mp4">
-    </video> -->
     <div class="home-hero-overlay"></div>
 </section>
 
 <!-- 2. SECCIÓN PROMOCIONES -->
-<section class="home-promociones">
+<section class="home-promociones" id="promociones">
     <div class="home-container home-promociones-grid">
 
         <!-- Columna izquierda: Título, subtítulo y primer pack destacado -->
@@ -17,8 +14,8 @@
 
             <?php if (!empty($packs)):
                 $packDestacado = $packs[0]; ?>
-                <a href="?controller=producto&action=detalle&id=<?= $packDestacado->getId() ?>" class="promo-featured-card">
-                    <img src="<?= htmlspecialchars($packDestacado->getImagen()) ?>"
+                <a href="<?= url ?>index.php?controller=producto&action=detalle&id=<?= $packDestacado->getId() ?>" class="promo-featured-card">
+                    <img src="<?= url . htmlspecialchars($packDestacado->getImagen()) ?>"
                         alt="<?= htmlspecialchars($packDestacado->getNombre()) ?>">
                 </a>
             <?php endif; ?>
@@ -29,13 +26,13 @@
             <?php
             $otrosPacks = array_slice($packs, 1, 4);
             foreach ($otrosPacks as $pack): ?>
-                <a href="?controller=producto&action=detalle&id=<?= $pack->getId() ?>" class="promo-mini-card">
+                <a href="<?= url ?>index.php?controller=producto&action=detalle&id=<?= $pack->getId() ?>" class="promo-mini-card">
                     <div class="promo-mini-info">
                         <h3><?= htmlspecialchars($pack->getNombre()) ?> //</h3>
                         <span><?= htmlspecialchars($pack->getDescripcion() ?? 'Combo especial') ?></span>
                     </div>
                     <div class="promo-mini-img">
-                        <img src="<?= htmlspecialchars($pack->getImagen()) ?>"
+                        <img src="<?= url . htmlspecialchars($pack->getImagen()) ?>"
                             alt="<?= htmlspecialchars($pack->getNombre()) ?>">
                     </div>
                 </a>
@@ -54,9 +51,9 @@
     <div class="cocktail-track">
         <?php if (!empty($cock)): ?>
             <?php foreach ($cock as $bebida): ?>
-                <a href="?controller=producto&action=detalle&id=<?= $bebida->getId() ?>" class="cocktail-card">
+                <a href="<?= url ?>index.php?controller=producto&action=detalle&id=<?= $bebida->getId() ?>" class="cocktail-card">
                     <div class="cocktail-card-inner">
-                        <img src="<?= htmlspecialchars($bebida->getImagen()) ?>"
+                        <img src="<?= url . htmlspecialchars($bebida->getImagen()) ?>"
                             alt="<?= htmlspecialchars($bebida->getNombre()) ?>">
                         <div class="cocktail-card-gradient"></div>
                         <span class="cocktail-name"><?= htmlspecialchars($bebida->getNombre()) ?></span>
@@ -73,33 +70,33 @@
         <h2 class="home-section-title">Conoce más</h2>
 
         <div class="categorias-grid">
-            <a href="?controller=carta&categoria=hamburguesas" class="categoria-skew-card">
+            <a href="<?= url ?>index.php?controller=producto&action=categoria&id=3" class="categoria-skew-card">
                 <div class="categoria-skew-inner">
-                    <img src="assets/img/cat-hamburguesas.jpg" alt="Hamburguesas">
+                    <img src="<?= url ?>img/Carta/Productos/Hamburguesa-Sola/noxus.webp" alt="Hamburguesas">
                     <div class="categoria-overlay"></div>
                     <span>Hamburguesas</span>
                 </div>
             </a>
 
-            <a href="?controller=carta&categoria=complementos" class="categoria-skew-card">
+            <a href="<?= url ?>index.php?controller=producto&action=categoria&id=2" class="categoria-skew-card">
                 <div class="categoria-skew-inner">
-                    <img src="assets/img/cat-complementos.jpg" alt="Complementos">
+                    <img src="<?= url ?>img/Carta/Productos/Complementos/tequenos.webp" alt="Complementos">
                     <div class="categoria-overlay"></div>
                     <span>Complementos</span>
                 </div>
             </a>
 
-            <a href="?controller=carta&categoria=postres" class="categoria-skew-card">
+            <a href="<?= url ?>index.php?controller=producto&action=categoria&id=4" class="categoria-skew-card">
                 <div class="categoria-skew-inner">
-                    <img src="assets/img/cat-postres.jpg" alt="Postres">
+                    <img src="<?= url ?>img/Carta/Productos/Postres/crepe.webp" alt="Postres">
                     <div class="categoria-overlay"></div>
                     <span>Postres</span>
                 </div>
             </a>
 
-            <a href="?controller=carta&categoria=bebidas" class="categoria-skew-card">
+            <a href="<?= url ?>index.php?controller=producto&action=categoria&id=5" class="categoria-skew-card">
                 <div class="categoria-skew-inner">
-                    <img src="assets/img/cat-bebidas.jpg" alt="Bebidas">
+                    <img src="<?= url ?>img/Carta/Productos/Bebidas/monster.webp" alt="Bebidas">
                     <div class="categoria-overlay"></div>
                     <span>Bebidas</span>
                 </div>
@@ -114,10 +111,10 @@
         <div class="buscamos-content">
             <h2>¡Buscamos gente!</h2>
             <p>Uníos a Riot Eats para afilar vuestro cuchillo y crear recetas experiencias para los clientes.</p>
-            <a href="?controller=contacto" class="btn-solicitar">¡Solicitar!</a>
+            <a href="<?= url ?>index.php?controller=contacto&action=index" class="btn-solicitar">¡Solicitar!</a>
         </div>
     </div>
     <div class="buscamos-right">
-        <img src="assets/img/gong-buscamos.jpg" alt="Te esperamos en Riot Eats">
+        <img src="<?= url ?>img/Contacto/Gong.webp" alt="Te esperamos en Riot Eats">
     </div>
 </section>

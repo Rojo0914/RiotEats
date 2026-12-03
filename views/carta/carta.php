@@ -1,5 +1,5 @@
 <section class="hero">
-    <img class="bg" src="<?=url ?>/img/Carta/Carta.webp" alt="Carta">
+    <img class="bg" src="<?= url ?>img/Carta/Carta.webp" alt="Carta">
     <h1>Carta</h1>
 </section>
 
@@ -8,7 +8,7 @@
     <div class="tiles">
         <?php 
             foreach ($categorias as $categoria) {
-                $id =$categoria->getId();
+                $id = $categoria->getId();
                 $nombre = $categoria->getNombre();
             ?>
             <a class="tile" href="<?= url ?>index.php?controller=producto&action=categoria&id=<?= $id ?>">

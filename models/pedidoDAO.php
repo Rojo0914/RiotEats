@@ -3,6 +3,71 @@ include_once(__DIR__ . "/../config/dataBase.php");
 
 class PedidoDAO {
 
+    // ADMIN: Obtener todos los pedidos (opcionalmente filtrados por usuario_id) con datos del cliente
+    public static function getPedidos(?int $usuarioId = null): array {
+        $con = DataBase::connect();
+
+        $sql = "SELECT p.*, u.nombre AS usuario_nombre, u.email AS usuario_email
+                FROM pedidos p
+                JOIN usuarios u ON u.id = p.usuario_id";
+
+        if ($usuarioId !== null && $usuarioId > 0) {
+            $sql .= " WHERE p.usuario_id = ? ORDER BY p.fecha_pedido DESC, p.id DESC";
+            $stmt = $con->prepare($sql);
+            $stmt->bind_param("i", $usuarioId);
+        } else {
+            $sql .= " ORDER BY p.fecha_pedido DESC, p.id DESC";
+            $stmt = $con->prepare($sql);
+        }
+
+        $stmt->execute();
+        $resPedidos = $stmt->get_result();
+
+        $pedidos = [];
+        while ($row = $resPedidos->fetch_assoc()) {
+            $row['detalles'] = self::getDetallesPedido($con, (int) $row['id']);
+            $pedidos[] = $row;
+        }
+
+        $stmt->close();
+        $con->close();
+        return $pedidos;
+    }
+
+    // ADMIN: Listar usuarios que existen en la BD para el desplegable de filtro
+    public static function getUsuariosConPedidos(): array {
+        $con = DataBase::connect();
+        $res = $con->query(
+            "SELECT DISTINCT u.id, u.nombre, u.email
+             FROM usuarios u
+             ORDER BY u.nombre ASC"
+        );
+        $usuarios = [];
+        if ($res) {
+            while ($row = $res->fetch_assoc()) {
+                $usuarios[] = $row;
+            }
+        }
+        $con->close();
+        return $usuarios;
+    }
+
+    // ADMIN: Cambiar el estado de un pedido
+    public static function actualizarEstado(int $pedidoId, string $nuevoEstado): bool {
+        $permitidos = ['pendiente', 'confirmado', 'preparando', 'entregado', 'cancelado'];
+        if (!in_array($nuevoEstado, $permitidos, true)) {
+            return false;
+        }
+
+        $con = DataBase::connect();
+        $stmt = $con->prepare("UPDATE pedidos SET estado = ? WHERE id = ?");
+        $stmt->bind_param("si", $nuevoEstado, $pedidoId);
+        $ok = $stmt->execute();
+        $stmt->close();
+        $con->close();
+        return $ok;
+    }
+
     // Guardar un pedido completo desde las líneas del carrito
     public static function crearPedido(int $usuarioId, array $lineas, float $total, string $metodoPago = 'tarjeta'): ?int {
         if (empty($lineas)) {
@@ -98,27 +163,7 @@ class PedidoDAO {
         }
     }
 
-    // Obtener todos los pedidos de un usuario concreto con sus líneas y extras
-    public static function getByUsuario(int $usuarioId): array {
-        $con = DataBase::connect();
-
-        $stmt = $con->prepare(
-            "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY fecha_pedido DESC, id DESC"
-        );
-        $stmt->bind_param("i", $usuarioId);
-        $stmt->execute();
-        $resPedidos = $stmt->get_result();
-
-        $pedidos = [];
-        while ($row = $resPedidos->fetch_assoc()) {
-            $row['detalles'] = self::getDetallesPedido($con, (int) $row['id']);
-            $pedidos[] = $row;
-        }
-
-        $stmt->close();
-        $con->close();
-        return $pedidos;
-    }
+    
 
     // Helper interno para cargar líneas e ingredientes extra de un pedido
     private static function getDetallesPedido($con, int $pedidoId): array {

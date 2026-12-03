@@ -6,11 +6,6 @@ include_once(__DIR__ . "/../models/pedidoDAO.php");
 
 class carritoController {
 
-    // Respaldo por si se entra a ?controller=carrito sin especificar &action=index
-    public function login() {
-        $this->index();
-    }
-
     public function index() {
         if (!isset($_SESSION['usuario'])) {
             header("Location: " . url . "index.php?controller=usuario&action=login");
@@ -20,7 +15,7 @@ class carritoController {
         $lineas = Carrito::lineas();
         $total = Carrito::total($lineas);
         $titulo = "Carrito";
-        $view = "views/carrito/index.php";
+        $view = "views/carrito/carrito.php";
         include_once "views/main.php";
     }
 

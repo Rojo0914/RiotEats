@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/Producto.php';
+require_once __DIR__ . '/producto.php';
 
 class Complemento extends Producto {
     public function __construct($nombre = null, $descripcion = null, $precio = null, $imagen = null) {

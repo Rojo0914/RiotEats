@@ -1,0 +1,753 @@
+/* =========================================================
+   RIOT EATS - ESTILOS PERSONALIZADOS (BOOTSTRAP 5 READY)
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@font-face {
+    font-family: "Riot Sans";
+    src: url("../fonts/RiotSans-Bold.woff2");
+    font-weight: 600;
+}
+
+:root {
+    --red: #d1363a;
+    --red-hover: rgba(209, 54, 58, 0.8);
+    --white: #f9f9f9;
+    --bg: #0a0a0a;
+    --bg2: #1f1f1f;
+    --foot: #252423;
+}
+
+/* ================= BASE Y TIPOGRAFÍA ================= */
+body.bg-riot {
+    background-color: var(--bg);
+    color: #ffffff;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 14px;
+    overflow-x: hidden;
+}
+
+/* Margen lateral uniforme en todos los contenedores sin cortar los fondos */
+.container {
+    max-width: 980px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+/* Espacio superior para páginas sin Hero (evita que el navbar tape el título) */
+.riot-page-top {
+    padding-top: 145px !important;
+}
+
+h1, h2, h3, h4, .riot-font {
+    font-family: "Riot Sans", Inter, sans-serif;
+    font-weight: 600;
+}
+
+.pat {
+    background-color: var(--bg2);
+    background-image: url("../img/svg/Sombra.svg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* ================= BOTONES RIOT ================= */
+.riot-btn {
+    background-color: var(--red);
+    border: 1px solid var(--red);
+    color: #ffffff;
+    border-radius: 50px;
+    font: 700 13px Inter, sans-serif;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.riot-btn:hover {
+    background-color: var(--red-hover);
+    border-color: var(--red-hover);
+    color: #ffffff;
+}
+
+.riot-btn-outline {
+    background: transparent;
+    border: 1px solid var(--white);
+    border-radius: 50px;
+    color: #ffffff;
+    font: 700 13px Inter, sans-serif;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.riot-btn-outline:hover {
+    background-color: rgba(249, 249, 249, 0.12);
+    color: #ffffff;
+}
+
+/* ================= NAVBAR EXACTO AL ORIGINAL ================= */
+.riot-navbar {
+    min-height: 106px;
+    background: transparent !important;
+}
+
+.riot-logo {
+    width: 132px;
+    height: 116px;
+    object-fit: contain;
+}
+
+.riot-nav-link {
+    font-family: "Riot Sans", Inter, sans-serif;
+    font-size: 16px;
+    color: var(--white) !important;
+    transition: opacity 0.2s ease;
+}
+
+.riot-nav-link:hover {
+    opacity: 0.8;
+}
+
+.riot-globe {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.riot-globe:hover {
+    opacity: 0.8;
+}
+
+.riot-btn-carrito {
+    width: 178px;
+    height: 45px;
+    border-radius: 50px;
+    background-color: var(--red);
+    border: 1px solid var(--red);
+    color: #ffffff;
+    font: 700 13px Inter, sans-serif;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.riot-btn-carrito:hover {
+    background-color: var(--red-hover);
+    border-color: var(--red-hover);
+    color: #ffffff;
+}
+
+.riot-btn-carrito img {
+    filter: brightness(0) invert(1);
+}
+
+.riot-btn-perfil {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.riot-btn-perfil:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Fondo oscuro solo al desplegar el menú móvil (430x932) */
+.riot-nav-collapse.show,
+.riot-nav-collapse.collapsing {
+    background-color: rgba(17, 17, 17, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ================= FOOTER ================= */
+.riot-footer {
+    background-color: var(--foot);
+}
+
+.riot-footer-logo {
+    width: 140px;
+    max-height: 75px;
+    object-fit: contain;
+}
+
+.riot-footer-link {
+    font-family: "Riot Sans", Inter, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--white);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.riot-footer-link:hover {
+    color: var(--white);
+    opacity: 0.75;
+}
+
+.riot-social img {
+    filter: brightness(0) invert(1);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.riot-social img:hover {
+    opacity: 0.75;
+    transform: translateY(-2px);
+}
+
+/* ================= HERO Y CARTA (TILES DIAGONALES) ================= */
+.hero {
+    min-height: 420px;
+    overflow: hidden;
+    background-color: var(--bg);
+}
+
+.hero-compact {
+    min-height: 300px;
+}
+
+.hero > .bg {
+    object-position: center 50%;
+    opacity: 0.35;
+}
+
+.hero-detalle {
+    min-height: 78vh;
+}
+
+.hero-detalle .bg {
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.hero-detalle .desc {
+    font-size: 18px;
+    line-height: 1.45;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Encaje continuo en diagonal repartido por igual a izquierda y derecha */
+.carta-col-overlap {
+    margin-left: -9px;
+    margin-right: -9px;
+    flex: 1 0 auto;
+}
+
+.tile {
+    clip-path: polygon(12% 0, 100% 0, 88% 100%, 0% 100%);
+    background-color: #111111;
+    transition: transform 0.3s ease;
+}
+
+.tile-lg {
+    height: 410px;
+}
+
+.tile-sm {
+    height: 225px;
+}
+
+.tile:hover {
+    transform: scale(1.03);
+    z-index: 5;
+}
+
+.tile img {
+    opacity: 0.38;
+}
+
+.tile span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 74%;
+    text-align: center;
+    font: 600 24px/1.15 "Riot Sans", Inter, sans-serif;
+    color: var(--white);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tile-sm span {
+    font-size: 20px;
+}
+
+/* Controles de Extras */
+.extra-price {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 700 13px/1 Inter, sans-serif;
+    color: var(--white);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    z-index: 3;
+}
+
+.extra-controls {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 3;
+}
+
+.extra-controls strong {
+    font: 700 20px/1 Inter, sans-serif;
+    color: var(--white);
+    min-width: 20px;
+    text-align: center;
+}
+
+.btn-qty {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.7);
+    font: 700 20px/1 Inter, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.btn-qty:hover {
+    transform: scale(1.1);
+}
+
+.btn-qty.minus {
+    border: 2px solid var(--red);
+    color: var(--red);
+}
+
+.btn-qty.plus {
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+}
+
+/* ================= HOME ================= */
+.home-section-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.home-hero {
+    height: 360px;
+}
+
+.home-hero-overlay {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(17, 17, 17, 0.85) 100%);
+}
+
+.home-promociones {
+    background-color: #111111;
+}
+
+.promo-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #e0e0e0;
+}
+
+.promo-featured-card {
+    transition: transform 0.25s ease;
+}
+
+.promo-featured-card:hover {
+    transform: scale(1.02);
+}
+
+.promo-featured-card img {
+    height: 295px;
+}
+
+.promo-mini-card {
+    background-color: #1c1c1c;
+    height: 82px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.promo-mini-card:hover {
+    background-color: #272727;
+    transform: translateX(5px);
+}
+
+.promo-mini-img {
+    width: 140px;
+}
+
+/* ================= CARRUSEL COCKTAIL Y CONOCE MÁS (ESTILO RIOT GAMES) ================= */
+.cocktail-viewport {
+    overflow: hidden;
+    cursor: grab;
+    width: 100%;
+}
+
+.cocktail-viewport:active {
+    cursor: grabbing;
+}
+
+.cocktail-track {
+    user-select: none;
+    touch-action: pan-y pinch-zoom;
+}
+
+.riot-diagonal-card {
+    aspect-ratio: 3 / 3.5;
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0% 100%);
+    background-color: #111111;
+    border-radius: 0 !important;
+    will-change: transform;
+    transition: filter 0.25s ease;
+}
+
+.cocktail-slide:hover .riot-diagonal-card {
+    filter: brightness(1.12);
+}
+
+.riot-diagonal-card img {
+    pointer-events: none;
+}
+
+.cocktail-card-gradient {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.15) 45%, transparent 100%);
+    pointer-events: none;
+}
+
+.cocktail-name {
+    font-family: "Riot Sans", Inter, sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.6px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    z-index: 2;
+}
+
+.conoce-diagonal-card {
+    height: 155px;
+    clip-path: polygon(7% 0, 100% 0, 93% 100%, 0% 100%);
+    background-color: #111111;
+    border-radius: 0 !important;
+    transition: transform 0.25s ease;
+}
+
+.conoce-diagonal-card:hover {
+    transform: scale(1.04);
+    z-index: 3;
+}
+
+.categoria-overlay {
+    background: rgba(0, 0, 0, 0.48);
+    transition: background 0.25s ease;
+}
+
+.conoce-diagonal-card:hover .categoria-overlay {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* ================= BANNER ¡BUSCAMOS GENTE! (CORTE DIAGONAL COMPLETO) ================= */
+.home-buscamos {
+    background-color: #e4e4e4;
+}
+
+.buscamos-left {
+    background-color: #e4e4e4;
+    min-height: 410px;
+    position: relative;
+    z-index: 2;
+}
+
+.buscamos-right {
+    position: relative;
+    overflow: hidden;
+    min-height: 410px;
+    margin-left: -2px;
+}
+
+.buscamos-right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #e4e4e4;
+    clip-path: polygon(0 0, 14% 0, 0 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.buscamos-right img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ================= CARRITO Y TICKET ================= */
+.carrito-card,
+.carrito-resumen,
+.riot-panel-card {
+    background-color: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.carrito-card-img {
+    height: 185px;
+}
+
+.carrito-detalles-toggle {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.carrito-detalles-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.carrito-detalles[open] .flecha-cerrada {
+    display: none;
+}
+
+.carrito-detalles:not([open]) .flecha-abierta {
+    display: none;
+}
+
+.ticket-dots {
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.35);
+    min-width: 24px;
+}
+
+/* ================= USUARIO, CONTACTO Y PANEL ADMIN ================= */
+.riot-auth-card {
+    background-color: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 3px solid var(--red);
+}
+
+.riot-input {
+    background-color: #1e1e1e;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.riot-input::placeholder {
+    color: #777777;
+}
+
+.riot-input:focus {
+    background-color: #242424;
+    border-color: var(--red);
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(209, 54, 58, 0.25);
+}
+
+.riot-input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* Badges de estado de pedido */
+.estado-badge {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.estado-pendiente {
+    background-color: rgba(241, 196, 15, 0.18);
+    color: #f1c40f;
+    border: 1px solid rgba(241, 196, 15, 0.4);
+}
+
+.estado-preparando {
+    background-color: rgba(52, 152, 219, 0.18);
+    color: #3498db;
+    border: 1px solid rgba(52, 152, 219, 0.4);
+}
+
+.estado-entregado,
+.estado-completado {
+    background-color: rgba(46, 204, 113, 0.18);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.estado-cancelado {
+    background-color: rgba(209, 54, 58, 0.18);
+    color: var(--red);
+    border: 1px solid rgba(209, 54, 58, 0.4);
+}
+
+/* Tabla y botones dinámicos del Panel Admin */
+.riot-table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.riot-table th {
+    color: #aaaaaa;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+    white-space: nowrap;
+}
+
+.riot-table td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.riot-table td:nth-child(5),
+.riot-table td:last-child {
+    white-space: nowrap;
+}
+
+.riot-table img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #1e1e1e;
+}
+
+/* Botones Editar y Eliminar inyectados por vistasAdministrador.js */
+.riot-table td button {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font: 700 12px Inter, sans-serif;
+    cursor: pointer;
+    margin-right: 6px;
+    transition: all 0.2s ease;
+}
+
+.riot-table td button:first-child {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+}
+
+.riot-table td button:first-child:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: #ffffff;
+}
+
+.riot-table td button:last-child:not(:first-child) {
+    background-color: rgba(209, 54, 58, 0.15);
+    border: 1px solid var(--red);
+    color: #ff6b6e;
+    margin-right: 0;
+}
+
+.riot-table td button:last-child:not(:first-child):hover {
+    background-color: var(--red);
+    color: #ffffff;
+}
+
+/* Tarjetas dinámicas de Pedidos por Usuario en Admin */
+#listaPedidosAdmin .pedido-card {
+    background-color: #1b1b1b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--red);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+#listaPedidosAdmin .pedido-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#listaPedidosAdmin .pedido-id {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #ffffff;
+    margin-right: 10px;
+}
+
+#listaPedidosAdmin .pedido-fecha {
+    color: #999999;
+    font-size: 0.85rem;
+}
+
+#listaPedidosAdmin .pedido-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#listaPedidosAdmin .pedido-total {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #ffffff;
+}
+
+#listaPedidosAdmin select {
+    background-color: #121212;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font: 600 12px Inter, sans-serif;
+    cursor: pointer;
+}
+
+#listaPedidosAdmin select:focus {
+    outline: none;
+    border-color: var(--red);
+}
+
+#listaPedidosAdmin .pedido-productos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#listaPedidosAdmin .pedido-linea-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e0e0e0;
+}
+
+#listaPedidosAdmin .pedido-linea-exgtras {
+    list-style: none;
+    padding-left: 18px;
+    margin: 4px 0 0 0;
+    color: #999999;
+    font-size: 0.85rem;
+}
+
+/* ================= MIGAS DE PAN (BREADCRUMBS) ================= */
+.breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.breadcrumb-item a:hover {
+    color: #e62e3d !important;
+}

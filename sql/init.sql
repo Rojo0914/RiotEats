@@ -8,6 +8,7 @@ CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
 USE riot_eats;
+UPDATE usuarios SET rol = 'admin' WHERE nombre = 'Rojo0914';
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -261,12 +262,12 @@ CREATE TABLE pedido_detalle_ingrediente (
 -- ============================================================
 
 INSERT INTO categorias (nombre, slug, descripcion, imagen, activa) VALUES
-('Packs', 'packs', 'Combos y paquetes especiales', 'img/Carta/Productos/Packs/pack-noxus.webp', TRUE),
-('Complementos', 'complementos', 'Entrantes y acompañamientos', 'img/Carta/Productos/Complementos/tequenos.webp', TRUE),
-('Hamburguesas', 'hamburguesas', 'Hamburguesas temáticas de Riot Games', 'img/Carta/Productos/Hamburguesa-Sola/noxus.webp', TRUE),
-('Postres', 'postres', 'Postres dulces', 'img/Carta/Productos/Postres/crepe.webp', TRUE),
-('Bebidas', 'bebidas', 'Refrescos y bebidas no alcohólicas', 'img/Carta/Productos/Bebidas/agua.webp', TRUE),
-('Bebidas con Alcohol', 'bebidas-con-alcohol', 'Cócteles y bebidas alcohólicas temáticas', 'img/Carta/Productos/Bebidas-con-alcohol/Cocktails/red-buff.webp', TRUE);
+('Packs', 'packs', 'Combos y paquetes especiales', 'assets/img/Carta/Productos/Packs/pack-noxus.webp', TRUE),
+('Complementos', 'complementos', 'Entrantes y acompañamientos', 'assets/img/Carta/Productos/Complementos/tequenos.webp', TRUE),
+('Hamburguesas', 'hamburguesas', 'Hamburguesas temáticas de Riot Games', 'assets/img/Carta/Productos/Hamburguesa-Sola/noxus.webp', TRUE),
+('Postres', 'postres', 'Postres dulces', 'assets/img/Carta/Productos/Postres/crepe.webp', TRUE),
+('Bebidas', 'bebidas', 'Refrescos y bebidas no alcohólicas', 'assets/img/Carta/Productos/Bebidas/agua.webp', TRUE),
+('Bebidas con Alcohol', 'bebidas-con-alcohol', 'Cócteles y bebidas alcohólicas temáticas', 'assets/img/Carta/Productos/Bebidas-con-alcohol/Cocktails/red-buff.webp', TRUE);
 
 -- ============================================================
 -- 13. INSERTAR PRODUCTOS
@@ -277,65 +278,65 @@ SELECT c.id, d.sku, d.slug, d.nombre, d.descripcion, d.precio, d.imagen, d.activ
 FROM categorias c
 JOIN (
     -- HAMBURGUESAS: LEAGUE OF LEGENDS (4)
-    SELECT 'hamburguesas' categoria, 'RE-HAM-NOXUS' sku, 'noxus' slug, 'Noxus' nombre, 'Carne de vacuno, cheddar y bacon' descripcion, 11.90 precio, 'img/Carta/Productos/Hamburguesa-Sola/noxus.webp' imagen, TRUE activo
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-ZAUN', 'zaun', 'Zaun', 'Carne de vacuno, cheddar, bacon y jalapeños', 12.90, 'img/Carta/Productos/Hamburguesa-Sola/zaun.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-PILTOVER', 'piltover', 'Piltover', 'Carne de vacuno, cheddar, lechuga y tomate', 13.50, 'img/Carta/Productos/Hamburguesa-Sola/piltover.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-ALISTAR', 'hamburguesa-alistar', 'Hamburguesa Alistar', 'Doble carne de búfalo con queso gouda y cebolla crujiente', 16.90, 'img/Carta/Productos/Hamburguesa-Sola/alistar.webp', TRUE
+    SELECT 'hamburguesas' categoria, 'RE-HAM-NOXUS' sku, 'noxus' slug, 'Noxus' nombre, 'Carne de vacuno, cheddar y bacon' descripcion, 11.90 precio, 'assets/img/Carta/Productos/Hamburguesa-Sola/noxus.webp' imagen, TRUE activo
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-ZAUN', 'zaun', 'Zaun', 'Carne de vacuno, cheddar, bacon y jalapeños', 12.90, 'assets/img/Carta/Productos/Hamburguesa-Sola/zaun.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-PILTOVER', 'piltover', 'Piltover', 'Carne de vacuno, cheddar, lechuga y tomate', 13.50, 'assets/img/Carta/Productos/Hamburguesa-Sola/piltover.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-ALISTAR', 'hamburguesa-alistar', 'Hamburguesa Alistar', 'Doble carne de búfalo con queso gouda y cebolla crujiente', 16.90, 'assets/img/Carta/Productos/Hamburguesa-Sola/alistar.webp', TRUE
 
     -- HAMBURGUESAS: VALORANT (4)
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-BIND', 'bind', 'Bind', 'Carne de vacuno, cheddar, cebolla crujiente, pepinillos y bacon caramelizado', 13.50, 'img/Carta/Productos/Hamburguesa-Sola/bind.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-HAVEN', 'haven', 'Haven', 'Pollo crujiente, lechuga, mayonesa picante y cheddar', 12.90, 'img/Carta/Productos/Hamburguesa-Sola/haven.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-ASCENT', 'ascent', 'Ascent', 'Carne de vacuno, queso provolone, mermelada de bacon y salsa especial', 13.90, 'img/Carta/Productos/Hamburguesa-Sola/ascent.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-SPLIT', 'split', 'Split', 'Doble carne de vacuno, doble cheddar, cebolla caramelizada y salsa BBQ', 14.50, 'img/Carta/Productos/Hamburguesa-Sola/split.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-BIND', 'bind', 'Bind', 'Carne de vacuno, cheddar, cebolla crujiente, pepinillos y bacon caramelizado', 13.50, 'assets/img/Carta/Productos/Hamburguesa-Sola/bind.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-HAVEN', 'haven', 'Haven', 'Pollo crujiente, lechuga, mayonesa picante y cheddar', 12.90, 'assets/img/Carta/Productos/Hamburguesa-Sola/haven.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-ASCENT', 'ascent', 'Ascent', 'Carne de vacuno, queso provolone, mermelada de bacon y salsa especial', 13.90, 'assets/img/Carta/Productos/Hamburguesa-Sola/ascent.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-SPLIT', 'split', 'Split', 'Doble carne de vacuno, doble cheddar, cebolla caramelizada y salsa BBQ', 14.50, 'assets/img/Carta/Productos/Hamburguesa-Sola/split.webp', TRUE
 
     -- HAMBURGUESAS: 2XKO (4)
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-TAG-TEAM', 'tag-team', 'Tag Team', 'Doble carne picante, queso pepper jack y bacon ahumado', 14.90, 'img/Carta/Productos/Hamburguesa-Sola/tag-team.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-KO-PUNCH', 'ko-punch', 'KO Punch', 'Pollo empanado estilo frito, pepinillos y salsa buffalo', 12.50, 'img/Carta/Productos/Hamburguesa-Sola/ko-punch.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-ASSIST', 'assist', 'Assist', 'Hamburguesa de ternera con huevo frito, cheddar y salsa secreta', 13.20, 'img/Carta/Productos/Hamburguesa-Sola/assist.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-COUNTER', 'counter', 'Counter', 'Carne de vacuno, guacamole, jalapeños y queso fundido', 13.80, 'img/Carta/Productos/Hamburguesa-Sola/counter.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-TAG-TEAM', 'tag-team', 'Tag Team', 'Doble carne picante, queso pepper jack y bacon ahumado', 14.90, 'assets/img/Carta/Productos/Hamburguesa-Sola/tag-team.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-KO-PUNCH', 'ko-punch', 'KO Punch', 'Pollo empanado estilo frito, pepinillos y salsa buffalo', 12.50, 'assets/img/Carta/Productos/Hamburguesa-Sola/ko-punch.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-ASSIST', 'assist', 'Assist', 'Hamburguesa de ternera con huevo frito, cheddar y salsa secreta', 13.20, 'assets/img/Carta/Productos/Hamburguesa-Sola/assist.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-COUNTER', 'counter', 'Counter', 'Carne de vacuno, guacamole, jalapeños y queso fundido', 13.80, 'assets/img/Carta/Productos/Hamburguesa-Sola/counter.webp', TRUE
 
     -- HAMBURGUESAS: TFT (4)
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-PENGU', 'pengu', 'Pengu', 'Hamburguesa estilo smash con doble cheddar y pepinillos', 11.50, 'img/Carta/Productos/Hamburguesa-Sola/pengu.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-CHIBI', 'chibi', 'Chibi', 'Hamburguesa individual con queso cheddar y bacon', 10.50, 'img/Carta/Productos/Hamburguesa-Sola/chibi.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-CAROUSEL', 'carousel', 'Carousel', 'Carne de vacuno, aros de cebolla, bacon y queso gouda', 13.90, 'img/Carta/Productos/Hamburguesa-Sola/carousel.webp', TRUE
-    UNION ALL SELECT 'hamburguesas', 'RE-HAM-HYPERROLL', 'hyperroll', 'Hyperroll', 'Triple carne smash, triple cheddar y bacon ahumado', 15.90, 'img/Carta/Productos/Hamburguesa-Sola/hyperroll.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-PENGU', 'pengu', 'Pengu', 'Hamburguesa estilo smash con doble cheddar y pepinillos', 11.50, 'assets/img/Carta/Productos/Hamburguesa-Sola/pengu.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-CHIBI', 'chibi', 'Chibi', 'Hamburguesa individual con queso cheddar y bacon', 10.50, 'assets/img/Carta/Productos/Hamburguesa-Sola/chibi.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-CAROUSEL', 'carousel', 'Carousel', 'Carne de vacuno, aros de cebolla, bacon y queso gouda', 13.90, 'assets/img/Carta/Productos/Hamburguesa-Sola/carousel.webp', TRUE
+    UNION ALL SELECT 'hamburguesas', 'RE-HAM-HYPERROLL', 'hyperroll', 'Hyperroll', 'Triple carne smash, triple cheddar y bacon ahumado', 15.90, 'assets/img/Carta/Productos/Hamburguesa-Sola/hyperroll.webp', TRUE
 
     -- COMPLEMENTOS (4)
-    UNION ALL SELECT 'complementos', 'RE-ACC-TEQUENOS', 'tequenos', 'Tequeños', 'Tequeños rellenos de queso fundido', 6.50, 'img/Carta/Productos/Complementos/tequenos.webp', TRUE
-    UNION ALL SELECT 'complementos', 'RE-ACC-NACHOS', 'nachos', 'Nachos', 'Nachos con queso, guacamole y jalapeños', 7.50, 'img/Carta/Productos/Complementos/nachos.webp', TRUE
-    UNION ALL SELECT 'complementos', 'RE-ACC-PATATAS', 'patatas-fritas', 'Patatas Fritas', 'Ración de patatas fritas crujientes', 3.50, 'img/Carta/Productos/Complementos/patatas-fritas.webp', TRUE
-    UNION ALL SELECT 'complementos', 'RE-ACC-AROS-CEBOLLA', 'aros-cebolla', 'Aros de Cebolla', 'Aros de cebolla rebozados', 4.90, 'img/Carta/Productos/Complementos/aros-cebolla.webp', TRUE
+    UNION ALL SELECT 'complementos', 'RE-ACC-TEQUENOS', 'tequenos', 'Tequeños', 'Tequeños rellenos de queso fundido', 6.50, 'assets/img/Carta/Productos/Complementos/tequenos.webp', TRUE
+    UNION ALL SELECT 'complementos', 'RE-ACC-NACHOS', 'nachos', 'Nachos', 'Nachos con queso, guacamole y jalapeños', 7.50, 'assets/img/Carta/Productos/Complementos/nachos.webp', TRUE
+    UNION ALL SELECT 'complementos', 'RE-ACC-PATATAS', 'patatas-fritas', 'Patatas Fritas', 'Ración de patatas fritas crujientes', 3.50, 'assets/img/Carta/Productos/Complementos/patatas-fritas.webp', TRUE
+    UNION ALL SELECT 'complementos', 'RE-ACC-AROS-CEBOLLA', 'aros-cebolla', 'Aros de Cebolla', 'Aros de cebolla rebozados', 4.90, 'assets/img/Carta/Productos/Complementos/aros-cebolla.webp', TRUE
 
     -- POSTRES (5)
-    UNION ALL SELECT 'postres', 'RE-POS-HYPER-CHEESECAKE', 'hyper-cheesecake', 'Hyper Cheesecake', 'Tarta de queso cremosa con frutos rojos', 4.90, 'img/Carta/Productos/Postres/hyper-cheesecake.webp', TRUE
-    UNION ALL SELECT 'postres', 'RE-POS-PORO-SNACK', 'poro-snack', 'Poro Snack', 'Galleta gigante temática de Poro con miel y pepitas de chocolate', 4.50, 'img/Carta/Productos/Postres/poro-snack.webp', TRUE
-    UNION ALL SELECT 'postres', 'RE-POS-BARON-CAKE', 'baron-cake', 'Baron Cake', 'Coulant de chocolate fundido con bola de helado de vainilla', 5.20, 'img/Carta/Productos/Postres/baron-cake.webp', TRUE
-    UNION ALL SELECT 'postres', 'RE-POS-CHIBI-PANCAKE', 'chibi-pancake', 'Chibi Pancake', 'Torre de tortitas esponjosas con nata, frutos del bosque y sirope', 4.90, 'img/Carta/Productos/Postres/chibi-pancake.webp', TRUE
-    UNION ALL SELECT 'postres', 'RE-POS-CREPE', 'crepe', 'Crepe', 'Crepe relleno con chocolate fundido, fresas y helado', 4.50, 'img/Carta/Productos/Postres/crepe.webp', TRUE
+    UNION ALL SELECT 'postres', 'RE-POS-HYPER-CHEESECAKE', 'hyper-cheesecake', 'Hyper Cheesecake', 'Tarta de queso cremosa con frutos rojos', 4.90, 'assets/img/Carta/Productos/Postres/hyper-cheesecake.webp', TRUE
+    UNION ALL SELECT 'postres', 'RE-POS-PORO-SNACK', 'poro-snack', 'Poro Snack', 'Galleta gigante temática de Poro con miel y pepitas de chocolate', 4.50, 'assets/img/Carta/Productos/Postres/poro-snack.webp', TRUE
+    UNION ALL SELECT 'postres', 'RE-POS-BARON-CAKE', 'baron-cake', 'Baron Cake', 'Coulant de chocolate fundido con bola de helado de vainilla', 5.20, 'assets/img/Carta/Productos/Postres/baron-cake.webp', TRUE
+    UNION ALL SELECT 'postres', 'RE-POS-CHIBI-PANCAKE', 'chibi-pancake', 'Chibi Pancake', 'Torre de tortitas esponjosas con nata, frutos del bosque y sirope', 4.90, 'assets/img/Carta/Productos/Postres/chibi-pancake.webp', TRUE
+    UNION ALL SELECT 'postres', 'RE-POS-CREPE', 'crepe', 'Crepe', 'Crepe relleno con chocolate fundido, fresas y helado', 4.50, 'assets/img/Carta/Productos/Postres/crepe.webp', TRUE
 
     -- BEBIDAS NO ALCOHÓLICAS (8)
-    UNION ALL SELECT 'bebidas', 'RE-BEB-AGUA', 'agua', 'Agua', 'Agua mineral 50cl', 1.50, 'img/Carta/Productos/Bebidas/agua.webp', TRUE
-    UNION ALL SELECT 'bebidas', 'RE-BEB-COCACOLA', 'coca-cola', 'Coca-Cola', 'Refresco Coca-Cola 33cl', 2.50, 'img/Carta/Productos/Bebidas/coca-cola.webp', TRUE
-    UNION ALL SELECT 'bebidas', 'RE-BEB-NESTEA', 'nestea', 'Nestea', 'Té frío al limón 33cl', 2.50, 'img/Carta/Productos/Bebidas/nestea.webp', TRUE
-    UNION ALL SELECT 'bebidas', 'RE-BEB-FANTA-NARANJA', 'fanta-naranja', 'Fanta Naranja', 'Refresco de naranja 33cl', 2.50, 'img/Carta/Productos/Bebidas/fanta-naranja.webp', TRUE
-    UNION ALL SELECT 'bebidas', 'RE-BEB-FANTA-LIMON', 'fanta-limon', 'Fanta Limón', 'Refresco de limón 33cl', 2.50, 'img/Carta/Productos/Bebidas/fanta-limon.webp', TRUE
-    UNION ALL SELECT 'bebidas', 'RE-BEB-SPRITE', 'sprite', 'Sprite', 'Refresco de lima-limón 33cl', 2.50, 'img/Carta/Productos/Bebidas/sprite.webp', TRUE
-    UNION ALL SELECT 'bebidas', 'RE-BEB-AQUARIUS', 'aquarius', 'Aquarius', 'Bebida isotónica 33cl', 2.50, 'img/Carta/Productos/Bebidas/aquarius.webp', TRUE
-    UNION ALL SELECT 'bebidas', 'RE-BEB-MONSTER', 'monster', 'Monster Energy', 'Bebida energética 50cl', 3.50, 'img/Carta/Productos/Bebidas/monster.webp', TRUE
+    UNION ALL SELECT 'bebidas', 'RE-BEB-AGUA', 'agua', 'Agua', 'Agua mineral 50cl', 1.50, 'assets/img/Carta/Productos/Bebidas/agua.webp', TRUE
+    UNION ALL SELECT 'bebidas', 'RE-BEB-COCACOLA', 'coca-cola', 'Coca-Cola', 'Refresco Coca-Cola 33cl', 2.50, 'assets/img/Carta/Productos/Bebidas/coca-cola.webp', TRUE
+    UNION ALL SELECT 'bebidas', 'RE-BEB-NESTEA', 'nestea', 'Nestea', 'Té frío al limón 33cl', 2.50, 'assets/img/Carta/Productos/Bebidas/nestea.webp', TRUE
+    UNION ALL SELECT 'bebidas', 'RE-BEB-FANTA-NARANJA', 'fanta-naranja', 'Fanta Naranja', 'Refresco de naranja 33cl', 2.50, 'assets/img/Carta/Productos/Bebidas/fanta-naranja.webp', TRUE
+    UNION ALL SELECT 'bebidas', 'RE-BEB-FANTA-LIMON', 'fanta-limon', 'Fanta Limón', 'Refresco de limón 33cl', 2.50, 'assets/img/Carta/Productos/Bebidas/fanta-limon.webp', TRUE
+    UNION ALL SELECT 'bebidas', 'RE-BEB-SPRITE', 'sprite', 'Sprite', 'Refresco de lima-limón 33cl', 2.50, 'assets/img/Carta/Productos/Bebidas/sprite.webp', TRUE
+    UNION ALL SELECT 'bebidas', 'RE-BEB-AQUARIUS', 'aquarius', 'Aquarius', 'Bebida isotónica 33cl', 2.50, 'assets/img/Carta/Productos/Bebidas/aquarius.webp', TRUE
+    UNION ALL SELECT 'bebidas', 'RE-BEB-MONSTER', 'monster', 'Monster Energy', 'Bebida energética 50cl', 3.50, 'assets/img/Carta/Productos/Bebidas/monster.webp', TRUE
 
     -- BEBIDAS CON ALCOHOL (5)
-    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-RED-BUFF', 'red-buff', 'Red Buff', 'Cóctel a base de vodka y bebidas rojas', 7.50, 'img/Carta/Productos/Bebidas-con-alcohol/Cocktails/red-buff.webp', TRUE
-    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-BLUE-BUFF', 'blue-buff', 'Blue Buff', 'Cóctel azul con ginebra y curacao', 7.50, 'img/Carta/Productos/Bebidas-con-alcohol/Cocktails/blue-buff.webp', TRUE
-    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-VOID', 'void', 'Void', 'Cóctel místico con ron y frutos negros', 8.00, 'img/Carta/Productos/Bebidas-con-alcohol/Cocktails/void.webp', TRUE
-    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-SPIKE', 'spike-drink', 'Spike', 'Chupete/Combinado potente de la casa', 6.50, 'img/Carta/Productos/Bebidas-con-alcohol/Cocktails/spike.webp', TRUE
-    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-YASUO', 'yasuo', 'Yasuo', 'Combinado de sake con toque cítrico', 7.00, 'img/Carta/Productos/Bebidas-con-alcohol/Cocktails/yasuo.webp', TRUE
+    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-RED-BUFF', 'red-buff', 'Red Buff', 'Cóctel a base de vodka y bebidas rojas', 7.50, 'assets/img/Carta/Productos/Bebidas-con-alcohol/Cocktails/red-buff.webp', TRUE
+    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-BLUE-BUFF', 'blue-buff', 'Blue Buff', 'Cóctel azul con ginebra y curacao', 7.50, 'assets/img/Carta/Productos/Bebidas-con-alcohol/Cocktails/blue-buff.webp', TRUE
+    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-VOID', 'void', 'Void', 'Cóctel místico con ron y frutos negros', 8.00, 'assets/img/Carta/Productos/Bebidas-con-alcohol/Cocktails/void.webp', TRUE
+    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-SPIKE', 'spike-drink', 'Spike', 'Chupete/Combinado potente de la casa', 6.50, 'assets/img/Carta/Productos/Bebidas-con-alcohol/Cocktails/spike.webp', TRUE
+    UNION ALL SELECT 'bebidas-con-alcohol', 'RE-ALC-YASUO', 'yasuo', 'Yasuo', 'Combinado de sake con toque cítrico', 7.00, 'assets/img/Carta/Productos/Bebidas-con-alcohol/Cocktails/yasuo.webp', TRUE
 
     -- PACKS (5)
-    UNION ALL SELECT 'packs', 'RE-PAK-NOXUS', 'pack-noxus', 'Pack Noxus', 'Hamburguesa LoL + Patatas Fritas + Bebida', 15.90, 'img/Carta/Productos/Packs/pack-noxus.webp', TRUE
-    UNION ALL SELECT 'packs', 'RE-PAK-CLUTCH', 'pack-clutch', 'Pack Clutch', 'Hamburguesa Valorant + Patatas Fritas + Bebida', 16.50, 'img/Carta/Productos/Packs/pack-clutch.webp', TRUE
-    UNION ALL SELECT 'packs', 'RE-PAK-FLEX', 'pack-flex', 'Pack Flex', '5 Hamburguesas LoL + 5 Patatas Fritas + 5 Bebidas', 69.90, 'img/Carta/Productos/Packs/pack-flex.webp', TRUE
-    UNION ALL SELECT 'packs', 'RE-PAK-2XKO', 'pack-2xko', 'Pack 2XKO', 'Hamburguesa 2XKO + Patatas + Complemento + Bebida + Helado', 22.90, 'img/Carta/Productos/Packs/pack-2xko.webp', TRUE
-    UNION ALL SELECT 'packs', 'RE-PAK-CARDS', 'pack-cards', 'Pack Cards', 'Hamburguesa TFT + Patatas Fritas + Bebida', 14.90, 'img/Carta/Productos/Packs/pack-pingu.webp', TRUE
+    UNION ALL SELECT 'packs', 'RE-PAK-NOXUS', 'pack-noxus', 'Pack Noxus', 'Hamburguesa LoL + Patatas Fritas + Bebida', 15.90, 'assets/img/Carta/Productos/Packs/pack-noxus.webp', TRUE
+    UNION ALL SELECT 'packs', 'RE-PAK-CLUTCH', 'pack-clutch', 'Pack Clutch', 'Hamburguesa Valorant + Patatas Fritas + Bebida', 16.50, 'assets/img/Carta/Productos/Packs/pack-clutch.webp', TRUE
+    UNION ALL SELECT 'packs', 'RE-PAK-FLEX', 'pack-flex', 'Pack Flex', '5 Hamburguesas LoL + 5 Patatas Fritas + 5 Bebidas', 69.90, 'assets/img/Carta/Productos/Packs/pack-flex.webp', TRUE
+    UNION ALL SELECT 'packs', 'RE-PAK-2XKO', 'pack-2xko', 'Pack 2XKO', 'Hamburguesa 2XKO + Patatas + Complemento + Bebida + Helado', 22.90, 'assets/img/Carta/Productos/Packs/pack-2xko.webp', TRUE
+    UNION ALL SELECT 'packs', 'RE-PAK-CARDS', 'pack-cards', 'Pack Cards', 'Hamburguesa TFT + Patatas Fritas + Bebida', 14.90, 'assets/img/Carta/Productos/Packs/pack-pingu.webp', TRUE
 
 ) d ON d.categoria = c.slug;
 
@@ -344,27 +345,27 @@ JOIN (
 -- ============================================================
 
 INSERT INTO ingredientes (sku, nombre, precio_extra, imagen, activo) VALUES
-('RE-ING-AROS-CEBOLLA', 'Aros de cebolla', 1.20, 'img/Carta/Productos/Extras/aros-cebolla.webp', TRUE),
-('RE-ING-BACON-CARAMELIZADO', 'Bacon caramelizado', 1.80, 'img/Carta/Productos/Extras/bacon-caramelizado.webp', TRUE),
-('RE-ING-BACON', 'Bacon', 1.50, 'img/Carta/Productos/Extras/bacon.webp', TRUE),
-('RE-ING-CARNE-BUFALO', 'Carne de búfalo', 4.00, 'img/Carta/Productos/Extras/carne-bufalo.webp', TRUE),
-('RE-ING-CARNE-VACUNO', 'Carne de vacuno', 3.50, 'img/Carta/Productos/Extras/carne-vacuno.webp', TRUE),
-('RE-ING-CEBOLLA-CARAMELIZADA', 'Cebolla caramelizada', 1.00, 'img/Carta/Productos/Extras/cebolla-caramelizada.webp', TRUE),
-('RE-ING-CEBOLLA-CRUJIENTE', 'Cebolla crujiente', 0.90, 'img/Carta/Productos/Extras/cebolla-crujiente.webp', TRUE),
-('RE-ING-GUACAMOLE', 'Guacamole', 1.50, 'img/Carta/Productos/Extras/guacamole.webp', TRUE),
-('RE-ING-HUEVO-FRITO', 'Huevo frito', 1.20, 'img/Carta/Productos/Extras/huevo-frito.webp', TRUE),
-('RE-ING-JALAPENOS', 'Jalapeños', 0.80, 'img/Carta/Productos/Extras/jalapenos.webp', TRUE),
-('RE-ING-LECHUGA', 'Lechuga', 0.30, 'img/Carta/Productos/Extras/lechuga.webp', TRUE),
-('RE-ING-PEPINILLOS', 'Pepinillos', 0.50, 'img/Carta/Productos/Extras/pepinillos.webp', TRUE),
-('RE-ING-POLLO-CRUJIENTE', 'Pollo crujiente', 3.00, 'img/Carta/Productos/Extras/pollo-crujiente.webp', TRUE),
-('RE-ING-CHEDDAR', 'Queso cheddar', 1.20, 'img/Carta/Productos/Extras/queso-cheddar.webp', TRUE),
-('RE-ING-GOUDA', 'Queso gouda', 1.20, 'img/Carta/Productos/Extras/queso-gouda.webp', TRUE),
-('RE-ING-PEPPERJACK', 'Queso pepper jack', 1.30, 'img/Carta/Productos/Extras/queso-pepperjack.webp', TRUE),
-('RE-ING-PROVOLONE', 'Queso provolone', 1.50, 'img/Carta/Productos/Extras/queso-provolone.webp', TRUE),
-('RE-ING-SALSA-BBQ', 'Salsa BBQ', 0.50, 'img/Carta/Productos/Extras/salsa-bbq.webp', TRUE),
-('RE-ING-SALSA-BUFFALO', 'Salsa Buffalo', 0.60, 'img/Carta/Productos/Extras/salsa-buffalo.webp', TRUE),
-('RE-ING-SALSA-HAMBURGUESA', 'Salsa de hamburguesa', 0.50, 'img/Carta/Productos/Extras/salsa-burguer.webp', TRUE),
-('RE-ING-TOMATE', 'Tomate', 0.30, 'img/Carta/Productos/Extras/tomate.webp', TRUE);
+('RE-ING-AROS-CEBOLLA', 'Aros de cebolla', 1.20, 'assets/img/Carta/Productos/Extras/aros-cebolla.webp', TRUE),
+('RE-ING-BACON-CARAMELIZADO', 'Bacon caramelizado', 1.80, 'assets/img/Carta/Productos/Extras/bacon-caramelizado.webp', TRUE),
+('RE-ING-BACON', 'Bacon', 1.50, 'assets/img/Carta/Productos/Extras/bacon.webp', TRUE),
+('RE-ING-CARNE-BUFALO', 'Carne de búfalo', 4.00, 'assets/img/Carta/Productos/Extras/carne-bufalo.webp', TRUE),
+('RE-ING-CARNE-VACUNO', 'Carne de vacuno', 3.50, 'assets/img/Carta/Productos/Extras/carne-vacuno.webp', TRUE),
+('RE-ING-CEBOLLA-CARAMELIZADA', 'Cebolla caramelizada', 1.00, 'assets/img/Carta/Productos/Extras/cebolla-caramelizada.webp', TRUE),
+('RE-ING-CEBOLLA-CRUJIENTE', 'Cebolla crujiente', 0.90, 'assets/img/Carta/Productos/Extras/cebolla-crujiente.webp', TRUE),
+('RE-ING-GUACAMOLE', 'Guacamole', 1.50, 'assets/img/Carta/Productos/Extras/guacamole.webp', TRUE),
+('RE-ING-HUEVO-FRITO', 'Huevo frito', 1.20, 'assets/img/Carta/Productos/Extras/huevo-frito.webp', TRUE),
+('RE-ING-JALAPENOS', 'Jalapeños', 0.80, 'assets/img/Carta/Productos/Extras/jalapenos.webp', TRUE),
+('RE-ING-LECHUGA', 'Lechuga', 0.30, 'assets/img/Carta/Productos/Extras/lechuga.webp', TRUE),
+('RE-ING-PEPINILLOS', 'Pepinillos', 0.50, 'assets/img/Carta/Productos/Extras/pepinillos.webp', TRUE),
+('RE-ING-POLLO-CRUJIENTE', 'Pollo crujiente', 3.00, 'assets/img/Carta/Productos/Extras/pollo-crujiente.webp', TRUE),
+('RE-ING-CHEDDAR', 'Queso cheddar', 1.20, 'assets/img/Carta/Productos/Extras/queso-cheddar.webp', TRUE),
+('RE-ING-GOUDA', 'Queso gouda', 1.20, 'assets/img/Carta/Productos/Extras/queso-gouda.webp', TRUE),
+('RE-ING-PEPPERJACK', 'Queso pepper jack', 1.30, 'assets/img/Carta/Productos/Extras/queso-pepperjack.webp', TRUE),
+('RE-ING-PROVOLONE', 'Queso provolone', 1.50, 'assets/img/Carta/Productos/Extras/queso-provolone.webp', TRUE),
+('RE-ING-SALSA-BBQ', 'Salsa BBQ', 0.50, 'assets/img/Carta/Productos/Extras/salsa-bbq.webp', TRUE),
+('RE-ING-SALSA-BUFFALO', 'Salsa Buffalo', 0.60, 'assets/img/Carta/Productos/Extras/salsa-buffalo.webp', TRUE),
+('RE-ING-SALSA-HAMBURGUESA', 'Salsa de hamburguesa', 0.50, 'assets/img/Carta/Productos/Extras/salsa-burguer.webp', TRUE),
+('RE-ING-TOMATE', 'Tomate', 0.30, 'assets/img/Carta/Productos/Extras/tomate.webp', TRUE);
 
 -- ============================================================
 -- 15. RECETAS DE HAMBURGUESAS (PRODUCTO_INGREDIENTE)

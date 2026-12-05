@@ -1,12 +1,13 @@
 <?php
 
 class Categoria {
-    private ?int $id; // ?int es para decir que puede ser NULL
-    private string $nombre;
-    private string $slug;
-    private string $imagen;// Nueva propiedad para la imagen
-    private ?string $descripcion;
-    private bool $activa;
+
+    private ?int $id = null; // ?int es para decir que puede ser NULL
+    private string $nombre = '';
+    private string $slug = '';
+    private ?string $imagen = null;
+    private ?string $descripcion = null;
+    private bool $activa = true;
 
     public function __construct(?string $nombre= null, ?string $slug = null,  ?string $imagen = null, ?string $descripcion = null, bool $activa = true, ?int $id = null) {
         // poner if is null

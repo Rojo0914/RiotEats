@@ -1,58 +1,115 @@
 <?php
 
-include_once(__DIR__ . "/../models/Carrito.php");
-include_once(__DIR__ . "/../models/ProductoDAO.php");
+include_once(__DIR__ . "/../models/carrito.php");
+include_once(__DIR__ . "/../models/productoDAO.php");
+include_once(__DIR__ . "/../models/pedidoDAO.php");
 
 class carritoController {
+
     public function index() {
+        if (!isset($_SESSION['usuario'])) {
+            header("Location: " . url . "index.php?controller=usuario&action=login");
+            exit;
+        }
+
         $lineas = Carrito::lineas();
         $total = Carrito::total($lineas);
         $titulo = "Carrito";
-        $view = __DIR__ . "/../views/carrito/index.php";
-        include_once __DIR__ . "/../views/main.php";
+        $view = "views/carrito/carrito.php";
+        include_once "views/main.php";
     }
 
-    // POST desde el formulario de cada producto. Patrón Post-Redirect-Get: nunca pinta vista.
     public function agregar() {
+        if (!isset($_SESSION['usuario'])) {
+            header("Location: " . url . "index.php?controller=usuario&action=login");
+            exit;
+        }
+
         $id = $this->post('producto_id');
         $cantidad = $this->post('cantidad');
+        if ($cantidad === '') {
+            $cantidad = '1';
+        }
+
         $volver = $this->post('volver');
 
-        $destino = preg_match('/^[a-z0-9-]+$/', $volver)
-            ? "?controller=producto&action=categoria&slug=" . $volver
-            : "?controller=categoria";
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ctype_digit($id) && ctype_digit($cantidad) && $cantidad >= 1 && $cantidad <= Carrito::MAX_UNIDADES) {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ctype_digit($id) && ctype_digit($cantidad) && (int)$cantidad >= 1 && (int)$cantidad <= Carrito::MAX_UNIDADES) {
             $producto = ProductoDAO::getById((int) $id);
             if ($producto !== null) {
-                Carrito::agregar($producto->getId(), (int) $cantidad);
+                $extras = (isset($_POST['extras']) && is_array($_POST['extras'])) ? $_POST['extras'] : [];
+                Carrito::agregar($producto->getId(), (int) $cantidad, $extras);
                 $_SESSION['aviso'] = "Añadido al carrito: " . (int) $cantidad . " × " . $producto->getNombre();
             }
         }
 
-        header("Location: " . url . "index.php" . $destino);
+        if (preg_match('/^[a-z0-9-]+$/', $volver)) {
+            header("Location: " . url . "index.php?controller=producto&action=categoria&slug=" . $volver);
+        } elseif (!empty($_SERVER['HTTP_REFERER'])) {
+            header("Location: " . $_SERVER['HTTP_REFERER']);
+        } else {
+            header("Location: " . url . "index.php?controller=producto&action=index");
+        }
         exit;
     }
 
     public function quitar() {
-        $id = $this->post('producto_id');
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ctype_digit($id)) {
-            Carrito::quitar((int) $id);
+        if (!isset($_SESSION['usuario'])) {
+            header("Location: " . url . "index.php?controller=usuario&action=login");
+            exit;
         }
-        header("Location: " . url . "index.php?controller=carrito");
+
+        $clave = $this->post('clave');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $clave !== '') {
+            Carrito::quitar($clave);
+        }
+        header("Location: " . url . "index.php?controller=carrito&action=index");
         exit;
     }
 
     public function vaciar() {
+        if (!isset($_SESSION['usuario'])) {
+            header("Location: " . url . "index.php?controller=usuario&action=login");
+            exit;
+        }
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             Carrito::vaciar();
         }
-        header("Location: " . url . "index.php?controller=carrito");
+        header("Location: " . url . "index.php?controller=carrito&action=index");
         exit;
     }
 
-    // Lee un campo de $_POST como texto (si no existe o es un array, devuelve '')
+    public function pagar() {
+        if (!isset($_SESSION['usuario'])) {
+            header("Location: " . url . "index.php?controller=usuario&action=login");
+            exit;
+        }
+
+        $lineas = Carrito::lineas();
+        if (empty($lineas)) {
+            header("Location: " . url . "index.php?controller=carrito&action=index");
+            exit;
+        }
+
+        $total = Carrito::total($lineas);
+        $usuarioId = (int) $_SESSION['usuario']['id'];
+
+        $pedidoId = PedidoDAO::crearPedido($usuarioId, $lineas, $total, 'tarjeta');
+
+        if ($pedidoId !== null) {
+            Carrito::vaciar();
+            $_SESSION['exito_pedido'] = "¡Pedido #" . $pedidoId . " confirmado y pagado correctamente!";
+            header("Location: " . url . "index.php?controller=pedido&action=misPedidos");
+            exit;
+        } else {
+            $_SESSION['aviso'] = "Hubo un error al procesar tu pedido. Inténtalo de nuevo.";
+            header("Location: " . url . "index.php?controller=carrito&action=index");
+            exit;
+        }
+    }
+
     private function post($campo) {
         return isset($_POST[$campo]) && is_string($_POST[$campo]) ? trim($_POST[$campo]) : '';
     }
 }
+?>

@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 include_once("config/parameters.php");
 
 function showError($code, $message)
@@ -6,7 +8,7 @@ function showError($code, $message)
     http_response_code($code);
     $errorCode = $code;
     $errorMessage = $message;
-    $view = "views/error.php";
+    $view = "views/error/error.php";
     include_once "views/main.php";
     exit;
 }
@@ -39,6 +41,11 @@ if (isset($_GET['action']) && $_GET['action'] !== '') {
 
 if (!is_callable([$controller, $action])) {
     showError(404, "No existe la action \"" . $action . "\" en " . $nombre_controller);
+}
+
+if (isset($_GET['action']) && $_GET['action'] == "api") {
+    header('Access-Control-Allow-Origin: *');
+    header('Content-Type: application/json; charset=utf-8');
 }
 
 $controller->$action();

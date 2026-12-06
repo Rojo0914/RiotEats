@@ -30,7 +30,7 @@
     <input type="hidden" name="cantidad" value="1">
     
     <?php if (!empty($extras)): ?>
-        <section id="seccion-extras" class="py-5" style="background: #1f1f1f url('<?= url ?>img/svg/Sombra.svg') center/cover no-repeat;">
+        <section class="py-5" style="background: #1f1f1f url('<?= url ?>assets/img/svg/Sombra.svg') center/cover no-repeat;">
             <div class="container py-lg-4">
                 <h2 class="display-5 fw-bold text-white mb-5">Añade tus extras</h2>
                 

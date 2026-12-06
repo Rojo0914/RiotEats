@@ -1,11 +1,11 @@
 <section class="hero hero-compact position-relative d-flex align-items-end pb-4">
-    <img class="bg position-absolute top-0 start-0 w-100 h-100 object-fit-cover" src="<?= url ?>img/Carta/Carta.webp" alt="Carta">
+    <img class="bg position-absolute top-0 start-0 w-100 h-100 object-fit-cover" src="<?= url ?>assets/img/Carta/Carta.webp" alt="Carta">
     <div class="container position-relative z-2 pb-2" style="max-width: 1080px;">
         <h1 class="display-4 fw-bold text-white m-0">Carta</h1>
     </div>
 </section>
 
-<section class="py-5" style="background: #1f1f1f url('<?= url ?>img/svg/Sombra.svg') center/cover no-repeat;">
+<section class="py-5" style="background: #1f1f1f url('<?= url ?>assets/img/svg/Sombra.svg') center/cover no-repeat;">
     <div class="container py-lg-4" style="max-width: 1080px;">
         <h2 class="display-5 fw-bold text-white mb-5">Nuestras Secciones</h2>
         

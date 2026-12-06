@@ -152,6 +152,101 @@ class VistaAdministrador {
         });
     }
 
+    renderizarPedidos() {
+        const contenedor = document.getElementById("listaPedidosAdmin");
+        const contador = document.getElementById("contadorPedidos");
+        if (!contenedor || !contador) return;
+
+        contador.textContent = this.pedidos.length;
+        contenedor.innerHTML = "";
+
+        if (this.pedidos.length === 0) {
+            contenedor.innerHTML = `<p class="text-center text-secondary py-4 m-0">No hay pedidos registrados para este filtro.</p>`;
+            return;
+        }
+
+        const estados = ["pendiente", "confirmado", "preparando", "enviado", "entregado", "cancelado"];
+
+        this.pedidos.forEach(ped => {
+            const detallesHtml = (ped.detalles || []).map(det => {
+                const extrasHtml = (det.extras || []).length > 0
+                    ? `<div class="small text-secondary ps-3">+ Extras: ${det.extras.map(e => `${this.escapeHtml(e.nombre_ingrediente)} (${parseFloat(e.precio_extra).toFixed(2)} €)`).join(", ")}</div>`
+                    : "";
+                return `
+                    <li class="py-1 border-bottom border-secondary border-opacity-25">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-white">${det.cantidad}x ${this.escapeHtml(det.nombre_producto)}</span>
+                            <span class="text-light">${parseFloat(det.subtotal).toFixed(2)} €</span>
+                        </div>
+                        ${extrasHtml}
+                    </li>
+                `;
+            }).join("");
+
+            const opcionesEstado = estados.map(est =>
+                `<option value="${est}" ${ped.estado === est ? "selected" : ""}>${est.toUpperCase()}</option>`
+            ).join("");
+
+            const card = document.createElement("div");
+            card.className = "p-3 rounded-3 border border-secondary border-opacity-25";
+            card.style.backgroundColor = "#141414";
+            card.innerHTML = `
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div>
+                        <span class="fw-bold text-white me-2">Pedido #${ped.id}</span>
+                        <span class="text-secondary small">${this.escapeHtml(ped.usuario_nombre)} (${this.escapeHtml(ped.usuario_email)})</span>
+                        <div class="text-secondary small">${this.escapeHtml(ped.fecha_pedido)} · Ref: ${this.escapeHtml(ped.referencia_prueba || "—")}</div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <select class="form-select form-select-sm riot-input select-estado-pedido" data-id="${ped.id}">
+                            ${opcionesEstado}
+                        </select>
+                        <span class="fw-bold text-danger fs-5 text-nowrap">${parseFloat(ped.total).toFixed(2)} €</span>
+                    </div>
+                </div>
+                <ul class="list-unstyled mb-0 mt-2">
+                    ${detallesHtml}
+                </ul>
+            `;
+
+            card.querySelector(".select-estado-pedido").addEventListener("change", (e) => {
+                this.cambiarEstadoPedido(ped.id, e.target.value);
+            });
+
+            contenedor.appendChild(card);
+        });
+    }
+
+    async cambiarEstadoPedido(pedidoId, nuevoEstado) {
+        try {
+            const res = await fetch(`${this.baseUrl}index.php?controller=admin&action=cambiarEstadoPedido`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ pedido_id: pedidoId, estado: nuevoEstado })
+            });
+            const data = await res.json();
+            if (data.ok) {
+                this.mostrarAlerta(data.mensaje, "success");
+            } else {
+                this.mostrarAlerta(data.error || "Error al cambiar el estado.", "danger");
+            }
+        } catch (err) {
+            this.mostrarAlerta("Error de conexión al actualizar el estado.", "danger");
+        }
+    }
+
+    mostrarAlerta(mensaje, tipo = "info") {
+        const alerta = document.getElementById("adminAlert");
+        if (!alerta) return;
+        alerta.className = `alert alert-${tipo} py-2 px-3 mb-4`;
+        alerta.textContent = mensaje;
+        alerta.style.display = "block";
+        clearTimeout(this.alertTimeout);
+        this.alertTimeout = setTimeout(() => {
+            alerta.style.display = "none";
+        }, 4000);
+    }
+
     prepararEdicion(prod) {
         document.getElementById("prodId").value = prod.id;
         document.getElementById("prodNombre").value = prod.nombre || "";

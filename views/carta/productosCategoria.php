@@ -7,7 +7,7 @@
     </div>
 </section>
 
-<section class="py-5" style="background: #1f1f1f url('<?= url ?>img/svg/Sombra.svg') center/cover no-repeat;">
+<section class="py-5" style="background: #1f1f1f url('<?= url ?>assets/img/svg/Sombra.svg') center/cover no-repeat;">
     <div class="container py-lg-4">
         <h2 class="display-5 fw-bold text-white mb-5"><?= htmlspecialchars($categoria->getNombre()) ?></h2>
 

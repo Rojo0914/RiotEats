@@ -1,4 +1,4 @@
-<section class="riot-page-top pb-5 min-vh-100" id="adminApp" data-base-url="<?= url ?>" style="background: #1f1f1f url('<?= url ?>img/svg/Sombra.svg') center/cover no-repeat;">
+<section class="riot-page-top pb-5 min-vh-100" id="adminApp" style="background: #1f1f1f;">
     <div class="container py-lg-3">
         <div class="mb-4">
             <h1 class="display-4 fw-bold text-white mb-2">Panel de Administración</h1>
@@ -103,4 +103,4 @@
     </div>
 </section>
 
-<script src="<?= url ?>assets/js/vistasAdministrador.js?v=11.0"></script>
+<script src="<?= url ?>assets/js/vistasAdministrador.js?v=29.0"></script>

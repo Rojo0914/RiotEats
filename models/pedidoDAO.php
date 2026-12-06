@@ -54,7 +54,7 @@ class PedidoDAO {
 
     // ADMIN: Cambiar el estado de un pedido
     public static function actualizarEstado(int $pedidoId, string $nuevoEstado): bool {
-        $permitidos = ['pendiente', 'confirmado', 'preparando', 'entregado', 'cancelado'];
+        $permitidos = ['pendiente', 'confirmado', 'preparando', 'enviado', 'entregado', 'cancelado'];
         if (!in_array($nuevoEstado, $permitidos, true)) {
             return false;
         }
@@ -162,8 +162,6 @@ class PedidoDAO {
             return null;
         }
     }
-
-    
 
     // Helper interno para cargar líneas e ingredientes extra de un pedido
     private static function getDetallesPedido($con, int $pedidoId): array {
